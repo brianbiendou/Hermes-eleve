@@ -1,0 +1,20 @@
+{
+  "maj": "2026-11-03T12:00:00.000Z",
+  "videos": {
+    "tt-10": {
+      "sujet": "tech",
+      "intemporel": true,
+      "raison": null
+    },
+    "tt-11": {
+      "sujet": "ia",
+      "intemporel": false,
+      "raison": "Parle de la sortie d’Opus 5.5"
+    },
+    "tt-p1": {
+      "sujet": "psychologie",
+      "intemporel": true,
+      "raison": null
+    }
+  }
+}

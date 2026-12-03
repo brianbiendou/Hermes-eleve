@@ -1,0 +1,1 @@
+{ "id": "archiveur", "nom": "Archiveur", "compte": "tous", "plateforme": "disque", "declencheur": "toutes les heures", "sante": "ok", "dernierPassage": "2026-11-03T09:02:52.658Z", "metriques": [ { "label": "Projets rangés", "valeur": 2 }, { "label": "Libéré", "valeur": "1,4 Go" } ] }

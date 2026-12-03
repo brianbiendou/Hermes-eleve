@@ -1,0 +1,35 @@
+{
+  "comptes": [
+    {
+      "handle": "astucesia.test",
+      "nom": "Astuces IA",
+      "marque": "moi",
+      "secondaire": null,
+      "niche": true,
+      "abonnes": 39900,
+      "mediane90j": 20000,
+      "publications90j": 3
+    },
+    {
+      "handle": "tendances.test",
+      "nom": "Tendances",
+      "marque": "cuisine-lea",
+      "secondaire": "voyage-tom",
+      "niche": true,
+      "abonnes": 26500,
+      "mediane90j": null,
+      "publications90j": 1
+    },
+    {
+      "handle": "psy.test",
+      "nom": "Psy",
+      "marque": "moi",
+      "secondaire": null,
+      "niche": true,
+      "abonnes": 52000,
+      "mediane90j": 10000,
+      "publications90j": 12,
+      "note": "Hors sujet : psychologie"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 // en déclares, les dossiers de livraison d'ateliers vidéo hors de Hermes. Rien n'est copié : la page Studio lit les
 // fichiers où ils sont, par /media/pc/<id>, et l'Explorateur les montre dans leur dossier.
 import { spawn } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { readdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { CONTENU } from './atelier/config.mjs'
@@ -21,10 +21,38 @@ export function ateliersVideo() {
   return ATELIERS_PAR_DEFAUT
 }
 
-// Les fichiers lourds des projets publiés, rangés sur D par l'archiveur (outils/moteurs/archiver.mjs).
-const archivesProjets = () => path.join(process.env.HERMES_ARCHIVES || path.resolve(import.meta.dirname, '..', 'archives'), 'projets')
+// Les fichiers lourds des projets publiés, rangés par l'archiveur (outils/moteurs/archiver.mjs) dans le même dossier que
+// lui : HERMES_ARCHIVES (variable d'environnement, sinon ligne de .env ; chemin absolu ou relatif à la racine de Hermes),
+// sinon archives/ à la racine. Le .env n'est relu que quand il change (mêmes règles que server/connexions.mjs).
+const RACINE = path.resolve(import.meta.dirname, '..')
+let cacheEnv = { cle: null, valeur: '' }
+function archivesDuFichierEnv() {
+  const fichier = process.env.HERMES_ENV || path.join(RACINE, '.env')
+  let cle = 'absent'
+  try {
+    const s = statSync(fichier)
+    cle = `${fichier}:${s.mtimeMs}:${s.size}`
+  } catch {
+    /* pas de .env : le dossier par défaut */
+  }
+  if (cle === cacheEnv.cle) return cacheEnv.valeur
+  let valeur = ''
+  if (cle !== 'absent') {
+    for (const ligne of readFileSync(fichier, 'utf8').split(/\r?\n/)) {
+      const m = ligne.match(/^\s*(?:export\s+)?HERMES_ARCHIVES\s*=\s*(.*?)\s*$/)
+      if (m && !ligne.trim().startsWith('#')) valeur = m[1].replace(/^(["'])(.*)\1$/, '$2').trim()
+    }
+  }
+  cacheEnv = { cle, valeur }
+  return valeur
+}
+function dossierArchives() {
+  const choisi = String(process.env.HERMES_ARCHIVES ?? '').trim() || archivesDuFichierEnv()
+  return choisi ? path.resolve(RACINE, choisi) : path.join(RACINE, 'archives')
+}
+const archivesProjets = () => path.join(dossierArchives(), 'projets')
 
-// Une racine par source : « projets » (contenu/projets), « archives » (les projets publiés rangés sur D), puis chaque
+// Une racine par source : « projets » (contenu/projets), « archives » (les projets publiés rangés par l'archiveur), puis chaque
 // atelier. Un id = racine + chemin relatif encodé.
 function racines() {
   return [
@@ -67,7 +95,7 @@ async function videosDesProjets() {
     const dossier = path.join(base, slug)
     const projet = await lireJson(path.join(dossier, 'projet.json'))
     if (!projet) continue
-    // Un projet publié a pu être rangé sur D (archive.json) : ses vidéos se lisent alors là-bas.
+    // Un projet publié a pu être rangé dans les archives (archive.json) : ses vidéos se lisent alors là-bas.
     const ou = [{ racine: 'projets', base: dossier }]
     if (existsSync(path.join(dossier, 'archive.json'))) ou.push({ racine: 'archives', base: path.join(archivesProjets(), slug) })
     let versions = []
