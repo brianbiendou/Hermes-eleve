@@ -1,0 +1,294 @@
+{
+  "maj": "2026-12-03",
+  "note": "Banque son du style par défaut. Usage commercial permis pour tout ce qui est listé ; aucune licence NC, ND ni usage personnel. Ajoute ici chaque son que tu poses dans ce dossier, avec sa licence.",
+  "licences": {
+    "creation-hermes": "Sons synthétisés de zéro par outils/sons/generer_bruitages.py (aucun échantillon extérieur), créés pour Hermes : usage commercial libre, sans attribution.",
+    "mixkit-stock-music-free": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree) : usage commercial et non commercial gratuit, sans attribution, permis sur le web, les réseaux sociaux et la publicité. Interdits : CD, DVD, jeux vidéo, diffusion TV ou radio, remix en morceau musical seul, revendiquer la musique, l'enregistrer dans un service de gestion de droits (Content ID). Texte relu le 06/11/2026 sur https://mixkit.co/license/modal/musicFree/."
+  },
+  "fichiers": [
+    {
+      "fichier": "bruitages/bip-censure.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/boing.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/bulle.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/bulles-trio.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/clic-double.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/clic.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/ding-doux.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/ding.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/erreur.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/frappe-rafale.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/gloups.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/niveau-sup.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/notif.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/paillettes.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/piece.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/pop-aigu.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/pop-grave.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/pop.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/scratch.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/sifflet-descend.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/sifflet-monte.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/succes.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/swipe.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/tadam.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/tic.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/touche.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/whoosh-court.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "bruitages/whoosh-doux.wav",
+      "type": "bruitage",
+      "source": "généré (outils/sons/generer_bruitages.py)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "demo-bruitages.wav",
+      "type": "écoute",
+      "source": "généré (tous les bruitages à la suite)",
+      "auteur": "Créé pour Hermes (synthèse)",
+      "licence": "creation-hermes",
+      "url": null
+    },
+    {
+      "fichier": "musiques/mixkit-a-happy-child.mp3",
+      "type": "musique",
+      "titre": "A Happy Child",
+      "auteur": "Diego Nava",
+      "style": "Folk Pop ; mallets, contrebasse ; calme",
+      "source": "Mixkit",
+      "licence": "mixkit-stock-music-free",
+      "url": "https://mixkit.co/free-stock-music/",
+      "fichier_source": "https://assets.mixkit.co/music/532/532.mp3",
+      "traitement": "loudnorm -14 LUFS, 48 kHz stéréo, MP3 256 kb/s",
+      "telechargeLe": "2026-11-06"
+    },
+    {
+      "fichier": "musiques/mixkit-games-worldbeat.mp3",
+      "type": "musique",
+      "titre": "Games Worldbeat",
+      "auteur": "Bernardo R.",
+      "style": "World ; humoristique, pincé, sans batterie lourde",
+      "source": "Mixkit",
+      "licence": "mixkit-stock-music-free",
+      "url": "https://mixkit.co/free-stock-music/",
+      "fichier_source": "https://assets.mixkit.co/music/466/466.mp3",
+      "traitement": "loudnorm -14 LUFS, 48 kHz stéréo, MP3 256 kb/s",
+      "telechargeLe": "2026-11-06"
+    },
+    {
+      "fichier": "musiques/mixkit-playful.mp3",
+      "type": "musique",
+      "titre": "Playful",
+      "auteur": "Ahjay Stelino",
+      "style": "Children ; humoristique",
+      "source": "Mixkit",
+      "licence": "mixkit-stock-music-free",
+      "url": "https://mixkit.co/free-stock-music/",
+      "fichier_source": "https://assets.mixkit.co/music/10/10.mp3",
+      "traitement": "loudnorm -14 LUFS, 48 kHz stéréo, MP3 256 kb/s",
+      "telechargeLe": "2026-11-06"
+    },
+    {
+      "fichier": "musiques/mixkit-my-pride-and-joy.mp3",
+      "type": "musique",
+      "titre": "My Pride and Joy",
+      "auteur": "Michael Ramir C.",
+      "style": "Children / Folk Pop ; guitare acoustique, insouciant",
+      "source": "Mixkit",
+      "licence": "mixkit-stock-music-free",
+      "url": "https://mixkit.co/free-stock-music/",
+      "fichier_source": "https://assets.mixkit.co/music/1069/1069.mp3",
+      "traitement": "loudnorm -14 LUFS, 48 kHz stéréo, MP3 256 kb/s",
+      "telechargeLe": "2026-11-06"
+    }
+  ]
+}

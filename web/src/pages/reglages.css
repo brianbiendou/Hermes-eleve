@@ -1,0 +1,113 @@
+/* Réglages : ta marque, ta niche, tes réseaux et tes connexions. Les styles s'arrêtent à la zone de l'atelier. */
+@scope (body) to (.zone-atelier) {
+.reglages { display: flex; flex-direction: column; gap: 18px; }
+.reglages-marques { align-self: flex-start; flex-wrap: wrap; }
+.point-marque { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+
+.reglages-grille { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.reglages-colonne { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.reglages-bloc { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
+.reglages-bloc h3 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 17px; font-weight: 600; }
+.reglages-bloc h3 svg { color: var(--texte-2); }
+.reglages-bloc code, .aide-connexion code, .liste-connexions code {
+  padding: 1px 6px; border: 1px solid var(--bord); border-radius: 6px; background: var(--fond);
+  color: var(--texte); font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 12.5px; overflow-wrap: anywhere;
+}
+
+.reglages-ligne { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; }
+.choix-couleur { display: flex; align-items: center; gap: 8px; }
+.choix-couleur input[type='color'] {
+  flex: none; width: 40px; height: 40px; padding: 3px; border: 1px solid var(--bord-fort); border-radius: 10px;
+  background: var(--fond); cursor: pointer;
+}
+.choix-couleur input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+.choix-couleur input[type='color']::-webkit-color-swatch { border: 0; border-radius: 7px; }
+.choix-couleur .champ { font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 14px; }
+.zone-texte { height: auto; min-height: 64px; padding: 10px 12px; line-height: 1.45; resize: vertical; }
+
+/* Les étiquettes (sujets, mots-clés) : des pastilles et une saisie dans le même cadre. */
+.etiquettes {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 40px; padding: 5px 6px;
+  border: 1px solid var(--bord-fort); border-radius: 10px; background: var(--fond); cursor: text;
+}
+.etiquettes:focus-within { outline: 2px solid var(--violet); outline-offset: -1px; }
+.etiquette-pastille {
+  display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 4px 0 10px;
+  border: 1px solid var(--bord-fort); border-radius: 999px; background: var(--carte-2); color: var(--texte); font-size: 13.5px;
+}
+.etiquette-pastille button {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--texte-3); cursor: pointer;
+}
+.etiquette-pastille button:hover { background: var(--survol); color: var(--texte); }
+.etiquettes-saisie {
+  flex: 1 1 140px; min-width: 120px; height: 28px; padding: 0 6px; border: 0; outline: 0;
+  background: none; color: var(--texte); font: inherit; font-size: 14px;
+}
+.etiquettes-saisie::placeholder { color: var(--texte-3); }
+
+.mots-cles { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; border-top: 1px solid var(--bord); }
+.mots-cles > .etiquette { padding-top: 10px; }
+.mots-cles-ligne { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; align-items: center; }
+.mots-cles-ligne b { overflow: hidden; color: var(--texte); font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Les réseaux actifs. */
+.choix-reseaux { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.reseau-coche {
+  display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 12px; border: 1px solid var(--bord-fort);
+  border-radius: 12px; color: var(--texte-2); font-size: 14.5px; cursor: pointer; user-select: none;
+}
+.reseau-coche:hover { background: var(--survol); }
+.reseau-coche input { width: 16px; height: 16px; margin: 0; accent-color: var(--violet); }
+.reseau-coche.oui { border-color: rgba(123, 97, 255, 0.55); background: var(--violet-doux); color: var(--texte); }
+.reglages-lien { align-self: flex-start; text-decoration: none; }
+
+/* Connexions. */
+.liste-connexions { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.liste-connexions li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--bord); font-size: 14.5px;
+}
+.liste-connexions li:last-child { border-bottom: 0; }
+.liste-connexions li > span:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
+.liste-connexions small { color: var(--texte-3); font-size: 12.5px; }
+.canal { align-items: center !important; }
+.canal svg { flex: none; align-self: center; }
+.etat-connexion { display: inline-flex; flex: none; align-items: center; gap: 6px; font-size: 13.5px; white-space: nowrap; }
+.etat-connexion.ok { color: var(--vert); }
+.etat-connexion.manque { color: var(--orange); }
+.etat-connexion.inconnu { color: var(--texte-3); }
+.canaux { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }
+.reglages-pret {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px;
+  background: var(--vert-doux); color: var(--vert); font-size: 14px;
+}
+.aide-connexion {
+  display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px dashed var(--bord-fort);
+  border-radius: 12px; background: var(--carte-2); font-size: 14px;
+}
+.aide-connexion b { font-weight: 600; }
+.aide-connexion ol { display: flex; flex-direction: column; gap: 8px; margin: 0; padding-left: 20px; color: var(--texte-2); line-height: 1.5; }
+.commande { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; vertical-align: middle; }
+.outil-copier {
+  display: inline-grid; flex: none; place-items: center; width: 26px; height: 26px; border: 1px solid var(--bord-fort);
+  border-radius: 7px; background: var(--carte); color: var(--texte-2); cursor: pointer;
+}
+.outil-copier:hover { background: var(--survol); color: var(--texte); }
+
+/* Le bouton Enregistrer reste à portée tant qu'un réglage n'est pas enregistré (à gauche : le bouton du chat est à droite). */
+.reglages-pied {
+  position: sticky; bottom: 16px; z-index: 15; align-self: flex-start; padding: 8px; border: 1px solid var(--bord-fort);
+  border-radius: 14px; background: var(--carte); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 1100px) {
+  .reglages-grille { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .reglages-bloc { padding: 16px; }
+  .reglages-ligne { grid-template-columns: minmax(0, 1fr); }
+  .mots-cles-ligne { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .choix-reseaux { grid-template-columns: minmax(0, 1fr); }
+}
+}

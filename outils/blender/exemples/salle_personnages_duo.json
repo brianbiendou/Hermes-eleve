@@ -1,0 +1,179 @@
+{
+  "duree": 8.0,
+  "graine": 5,
+  "personnages": [
+    {
+      "id": "a",
+      "position": [
+        -0.55,
+        -0.3
+      ],
+      "regarde": [
+        0.55,
+        -1.15
+      ],
+      "couleur": "#D6497F",
+      "coiffure": "chignon"
+    },
+    {
+      "id": "b",
+      "position": [
+        0.6,
+        0.45
+      ],
+      "regarde": [
+        -0.45,
+        -0.55
+      ],
+      "couleur": "#2E8B84",
+      "coiffure": "bonnet",
+      "couleur_coiffure": "#E0784A"
+    }
+  ],
+  "etats": [
+    {
+      "id": "a",
+      "t": 0.0,
+      "etat": "impatient"
+    },
+    {
+      "id": "a",
+      "t": 6.2,
+      "etat": "surpris"
+    },
+    {
+      "id": "b",
+      "t": 0.0,
+      "etat": "calme"
+    },
+    {
+      "id": "b",
+      "t": 4.5,
+      "etat": "tape"
+    },
+    {
+      "id": "b",
+      "t": 5.9,
+      "etat": "calme"
+    }
+  ],
+  "battement": {
+    "t0": 0.1323,
+    "periode": 0.572993
+  },
+  "messages": [
+    {
+      "de": "a",
+      "vers": "b",
+      "t": 0.71,
+      "texte": "Tu fais quoi ?",
+      "vol": 0.8,
+      "reste": true
+    },
+    {
+      "de": "a",
+      "vers": "b",
+      "t": 1.28,
+      "texte": "Allô ?",
+      "vol": 0.8,
+      "reste": true
+    },
+    {
+      "de": "a",
+      "vers": "b",
+      "t": 1.85,
+      "texte": "Tu m'en veux ?",
+      "vol": 0.8,
+      "reste": true
+    },
+    {
+      "de": "a",
+      "vers": "b",
+      "t": 2.42,
+      "texte": "??",
+      "vol": 0.8,
+      "reste": true
+    },
+    {
+      "de": "a",
+      "vers": "b",
+      "t": 3.0,
+      "texte": "Réponds stp",
+      "vol": 0.8,
+      "reste": true,
+      "drapeau": 4.14
+    },
+    {
+      "de": "b",
+      "vers": "a",
+      "t": 5.29,
+      "texte": "ok",
+      "vol": 0.92
+    }
+  ],
+  "camera": [
+    {
+      "t": 0.0,
+      "az": -10,
+      "el": 36,
+      "d": 3.9,
+      "cible": [
+        0.05,
+        0.1,
+        0.95
+      ],
+      "lentille": 35,
+      "ease": "sine_inout"
+    },
+    {
+      "t": 1.0,
+      "az": -9,
+      "el": 30,
+      "d": 4.1,
+      "cible": [
+        0.05,
+        0.1,
+        1.05
+      ],
+      "ease": "sine_inout"
+    },
+    {
+      "t": 2.7,
+      "az": -20,
+      "el": 11,
+      "d": 4.3,
+      "cible": [
+        0.1,
+        0.1,
+        1.15
+      ],
+      "ease": "sine_inout"
+    },
+    {
+      "t": 5.0,
+      "az": 10,
+      "el": 8,
+      "d": 4.2,
+      "cible": [
+        0.12,
+        0.1,
+        1.15
+      ],
+      "ease": "sine_inout"
+    },
+    {
+      "t": 8.0,
+      "az": 24,
+      "el": 7,
+      "d": 4.05,
+      "cible": [
+        0.1,
+        0.1,
+        1.1
+      ]
+    }
+  ],
+  "taille_texte": 0.115,
+  "bloom": 0.25,
+  "echantillons": 32
+}

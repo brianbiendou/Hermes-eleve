@@ -1,0 +1,57 @@
+/* Les styles de Hermes s'arrêtent à la zone de l'atelier, qui a les siens (atelier/atelier.css). */
+@scope (body) to (.zone-atelier) {
+.accueil-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.accueil .bloc { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.accueil .bloc h3 { display: flex; align-items: center; justify-content: space-between; margin: 0; font-size: 17px; font-weight: 600; }
+.voir { display: inline-flex; align-items: center; gap: 4px; color: var(--texte-2); font-size: 14px; font-weight: 400; }
+.voir:hover { color: var(--texte); }
+.ton-violet { color: var(--violet); }
+
+.taches { display: flex; flex-direction: column; gap: 6px; }
+.tache { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--bord); border-radius: 12px; background: var(--fond); font-size: 15px; }
+.tache:hover { border-color: var(--bord-fort); background: var(--survol); }
+.tache svg { flex: none; }
+.tache span { flex: 1; min-width: 0; }
+.tache .fleche { color: var(--texte-3); }
+.tache.info:hover { border-color: var(--bord); background: var(--fond); }
+div.chiffre:hover { border-color: var(--bord); }
+.tout-va-bien { display: flex; align-items: center; gap: 10px; color: var(--texte-2); }
+
+.prochains { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.prochains li { display: grid; grid-template-columns: 150px auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--bord); font-size: 14.5px; }
+.prochains li:first-child { border-top: 0; }
+.prochains .quand { color: var(--texte-2); white-space: nowrap; }
+.prochains .quand b { color: #b7a8ff; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.prochains .reseaux { display: inline-flex; gap: 3px; }
+.prochains .titre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prochains small { font-size: 13px; white-space: nowrap; color: var(--texte-2); }
+.marque-point { display: inline-flex; align-items: center; gap: 6px; }
+.marque-point i { width: 7px; height: 7px; border-radius: 50%; }
+
+.chiffres-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.chiffre { display: flex; flex-direction: column; gap: 3px; padding: 14px; border: 1px solid var(--bord); border-radius: 12px; background: var(--fond); min-width: 0; }
+.chiffre:hover { border-color: var(--bord-fort); }
+.chiffre span { display: inline-flex; align-items: center; gap: 7px; color: var(--texte-2); font-size: 14px; }
+.chiffre b { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chiffre small { color: var(--texte-3); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.mini-outliers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.mini-outlier { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mini-outlier img, .mini-outlier .vide-media { width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 10px; background: var(--carte-2); }
+.mini-outlier .reel-ratio { position: absolute; top: 8px; left: 8px; padding: 2px 7px; border-radius: 7px; background: rgba(0, 0, 0, 0.7); font-size: 13px; color: var(--orange); font-weight: 700; font-variant-numeric: tabular-nums; }
+.mini-legende { font-size: 13.5px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mini-outlier small { color: var(--texte-3); font-size: 12.5px; }
+
+@media (max-width: 1100px) {
+  .accueil-grille { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .chiffres-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mini-outliers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prochains li { grid-template-columns: auto minmax(0, 1fr); row-gap: 2px; }
+  .prochains .titre { grid-column: 1 / -1; }
+  .prochains small { display: none; }
+  .accueil .bloc { padding: 16px; }
+}
+
+}

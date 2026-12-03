@@ -1,0 +1,72 @@
+/* Mes stats et Stats > Réseaux : une ligne de résumé, des filtres, puis une ligne par vidéo. */
+@scope (body) to (.zone-atelier) {
+  .entete-stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 14px; color: var(--texte-2); font-size: 14.5px; }
+  .entete-stats b { color: var(--texte); font-weight: 600; }
+
+  .resume-videos { display: flex; flex-wrap: wrap; margin: 0 0 14px; border: 1px solid var(--bord); border-radius: 12px; background: var(--carte); overflow: hidden; }
+  .resume-videos > div { flex: 1 1 120px; min-width: 0; padding: 10px 14px; border-right: 1px solid var(--bord); }
+  .resume-videos > div:last-child { border-right: 0; }
+  .resume-videos dt { color: var(--texte-3); font-size: 12.5px; white-space: nowrap; }
+  .resume-videos dd { margin: 2px 0 0; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .resume-videos small { display: block; color: var(--texte-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .resume-videos small.vert { color: var(--vert); }
+
+  .filtres-videos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+  .filtres-videos .recherche-videos { height: 34px; margin-left: auto; min-width: 200px; flex: 0 1 260px; }
+  .filtres-videos select { height: 34px; padding: 0 10px; border: 1px solid var(--bord); border-radius: 10px; background: var(--carte); color: var(--texte); font: inherit; font-size: 14px; }
+
+  .tableau-stats-videos { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .tableau-stats-videos th { padding: 0; border-bottom: 1px solid var(--bord); background: var(--carte-2); color: var(--texte-2); font-weight: 500; font-size: 13px; text-align: left; white-space: nowrap; }
+  .tableau-stats-videos th:not(:has(button)) { padding: 10px; }
+  .tableau-stats-videos th button { display: inline-flex; align-items: center; gap: 4px; width: 100%; padding: 10px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .tableau-stats-videos th.nb button { justify-content: flex-end; }
+  .tableau-stats-videos th button:hover, .tableau-stats-videos th[aria-sort] button { color: var(--texte); }
+  .tableau-stats-videos td { padding: 7px 10px; border-bottom: 1px solid var(--bord); vertical-align: middle; white-space: nowrap; }
+  .tableau-stats-videos tbody tr:hover td { background: rgba(255, 255, 255, 0.025); }
+  .tableau-stats-videos .nb { text-align: right; }
+  .tableau-stats-videos td.vues { font-weight: 600; }
+  .tableau-stats-videos .nd { color: var(--texte-3); }
+  .tableau-stats-videos tfoot td { border-bottom: 0; background: var(--carte-2); color: var(--texte); font-weight: 600; }
+  .tableau-stats-videos .col-video { width: 100%; max-width: 0; min-width: 260px; white-space: normal; }
+  .video-cellule { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .video-cellule img, .video-cellule .miniature-vide { flex: none; width: 30px; height: 52px; border-radius: 5px; object-fit: cover; background: var(--carte-2); }
+  .video-cellule img.large { width: 64px; height: 36px; }
+  .video-texte { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .video-texte a, .video-texte > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; color: var(--texte); }
+  .video-texte a:hover { text-decoration: underline; }
+  .perce { flex: none; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--vert) 16%, transparent); color: var(--vert); font-size: 12px; font-weight: 600; }
+  .col-compte { color: var(--texte-2); }
+  .col-compte svg { margin-right: 6px; vertical-align: -2px; }
+  .col-date { color: var(--texte-2); }
+  .col-format small { margin-left: 6px; color: var(--texte-3); }
+  .vide-videos { padding: 18px 0; }
+
+  .tableau-comptes tbody tr { cursor: pointer; }
+  .tableau-comptes .col-video { min-width: 220px; }
+  .tableau-comptes .compte-stats { display: flex; align-items: center; gap: 8px; }
+  .tableau-comptes .compte-stats small { color: var(--texte-3); }
+  .bloc-stats { margin-top: 22px; }
+  .bloc-stats h3 { margin: 0 0 10px; font-size: 16px; }
+}
+@media (max-width: 760px) {
+  @scope (body) to (.zone-atelier) {
+    .resume-videos > div { flex-basis: 33%; border-bottom: 1px solid var(--bord); }
+    .resume-videos dd { font-size: 15.5px; }
+    .filtres-videos .recherche-videos { margin-left: 0; flex: 1 1 100%; }
+  }
+}
+@scope (body) to (.zone-atelier) {
+  .tableau-comptes small.gain, .tableau-comptes small.perte { margin-left: 4px; font-size: 12px; }
+  .tableau-comptes small.gain { color: var(--vert); }
+  .tableau-comptes small.perte { color: var(--rouge); }
+  .tableau-comptes tbody tr:focus-visible td { outline: 2px solid var(--violet); outline-offset: -2px; }
+}
+
+/* Pagination du tableau des vidéos (20 par page). */
+.pages-videos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 14px 0 4px; }
+.pages-videos button { min-width: 36px; height: 36px; padding: 0 10px; border: 1px solid var(--bord); border-radius: 10px; background: var(--carte); color: var(--texte-2); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.pages-videos button:hover:not(:disabled) { color: var(--texte); border-color: var(--texte-2); }
+.pages-videos button[aria-current='page'] { background: var(--carte-2); color: var(--texte); border-color: var(--texte-2); font-weight: 600; }
+.pages-videos button:disabled { opacity: 0.35; cursor: default; }
+.pages-videos .page-trou { color: var(--texte-2); padding: 0 2px; }
+.pages-videos .page-infos { flex-basis: 100%; text-align: center; color: var(--texte-2); font-size: 13px; }

@@ -1,0 +1,52 @@
+/* Les styles de Hermes s'arrêtent à la zone de l'atelier, qui a les siens (atelier/atelier.css). */
+@scope (body) to (.zone-atelier) {
+.graphiques.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.graphiques + .tableau-stats, .kpis + .tableau-stats { margin-top: 22px; }
+.kpis + .graphiques { margin-top: 22px; }
+
+.parcours { padding: 18px; }
+.parcours h3, .sources h3, .tableau-stats h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.parcours > .aide, .sources > .aide { margin: 2px 0 14px; font-size: 13.5px; }
+.parcours ol { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.parcours-ligne { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; }
+.parcours-ligne b { font-weight: 500; }
+.parcours-ligne span { font-variant-numeric: tabular-nums; }
+.parcours-ligne small { color: var(--texte-3); }
+.parcours-barre { display: block; height: 8px; margin-top: 6px; border-radius: 4px; background: var(--carte-2); overflow: hidden; }
+.parcours-barre i { display: block; height: 100%; border-radius: 4px; background: var(--violet); }
+
+.sources { padding: 18px; }
+.source-ligne { display: grid; grid-template-columns: 20px 120px minmax(0, 1fr) 56px 52px; align-items: center; gap: 10px; padding: 9px 0; font-size: 14.5px; }
+.source-ligne > svg { color: var(--texte-2); }
+.source-ligne .parcours-barre { margin: 0; }
+.source-ligne b { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+.source-ligne small { text-align: right; color: var(--texte-3); }
+
+.tableau-stats { padding: 18px 0 4px; overflow-x: auto; }
+.tableau-stats h3 { padding: 0 20px 10px; }
+.ligne-stats {
+  display: grid; grid-template-columns: minmax(220px, 2fr) repeat(5, minmax(90px, 1fr)); align-items: center; gap: 14px;
+  min-width: 860px; padding: 13px 20px; border-top: 1px solid var(--bord); font-variant-numeric: tabular-nums;
+}
+.ligne-stats.cinq { grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(90px, 1fr)); min-width: 720px; }
+.ligne-stats > span:not(.mot) { text-align: right; }
+.ligne-stats > span:first-child { text-align: left; }
+.ligne-stats.tete { color: var(--texte-2); font-size: 13.5px; padding-top: 10px; padding-bottom: 10px; }
+.ligne-stats .mot { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ligne-stats .mot b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ligne-stats small { color: var(--texte-3); font-size: 13px; }
+.ligne-stats b { font-weight: 600; }
+.ligne-stats.grisee { opacity: 0.5; }
+.mot.campagne { flex-direction: row; align-items: center; gap: 12px; }
+.mot.campagne > span { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.mot.campagne .sante { height: 22px; font-size: 12.5px; padding: 0 9px; }
+
+@media (max-width: 1250px) {
+  .graphiques.trois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .graphiques.trois { grid-template-columns: 1fr; }
+  .source-ligne { grid-template-columns: 20px 92px minmax(0, 1fr) 44px 44px; gap: 8px; }
+}
+
+}

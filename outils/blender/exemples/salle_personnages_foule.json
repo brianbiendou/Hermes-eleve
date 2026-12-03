@@ -1,0 +1,360 @@
+{
+  "duree": 12.5,
+  "graine": 11,
+  "personnages": [
+    {
+      "id": "a",
+      "position": [
+        -1.5,
+        0.5
+      ],
+      "regarde": [
+        -0.4,
+        -0.7
+      ],
+      "couleur": "#D6497F",
+      "coiffure": "chignon"
+    },
+    {
+      "id": "b",
+      "position": [
+        -0.62,
+        -0.55
+      ],
+      "regarde": [
+        0.0,
+        -1.7
+      ],
+      "couleur": "#7BA8F5",
+      "coiffure": "meche"
+    },
+    {
+      "id": "c",
+      "position": [
+        0.45,
+        -0.62
+      ],
+      "regarde": [
+        1.15,
+        -1.75
+      ],
+      "couleur": "#E0784A",
+      "coiffure": "bonnet",
+      "couleur_coiffure": "#3EA5A0"
+    },
+    {
+      "id": "d",
+      "position": [
+        1.45,
+        0.05
+      ],
+      "regarde": [
+        0.75,
+        -1.5
+      ],
+      "couleur": "#2E8B84",
+      "coiffure": "chignon",
+      "cheveux": "#241019"
+    },
+    {
+      "id": "e",
+      "position": [
+        0.62,
+        1.3
+      ],
+      "regarde": [
+        0.2,
+        -0.3
+      ],
+      "couleur": "#8E6FD8",
+      "coiffure": "meche",
+      "cheveux": "#E0784A"
+    },
+    {
+      "id": "f",
+      "position": [
+        -0.7,
+        1.4
+      ],
+      "regarde": [
+        -0.1,
+        0.0
+      ],
+      "couleur": "#3EA5A0",
+      "coiffure": "bonnet",
+      "couleur_coiffure": "#D6497F"
+    }
+  ],
+  "etats": [
+    {
+      "id": "a",
+      "t": 0,
+      "etat": "tape"
+    },
+    {
+      "id": "b",
+      "t": 0,
+      "etat": "tape"
+    },
+    {
+      "id": "c",
+      "t": 0,
+      "etat": "tape"
+    },
+    {
+      "id": "d",
+      "t": 0,
+      "etat": "tape"
+    },
+    {
+      "id": "e",
+      "t": 0,
+      "etat": "tape"
+    },
+    {
+      "id": "f",
+      "t": 0,
+      "etat": "tape"
+    },
+    {
+      "id": "a",
+      "t": 4.75,
+      "etat": "neutre"
+    },
+    {
+      "id": "b",
+      "t": 4.75,
+      "etat": "calme"
+    },
+    {
+      "id": "d",
+      "t": 4.75,
+      "etat": "neutre"
+    },
+    {
+      "id": "e",
+      "t": 4.75,
+      "etat": "neutre"
+    },
+    {
+      "id": "f",
+      "t": 4.75,
+      "etat": "impatient"
+    },
+    {
+      "id": "d",
+      "t": 5.95,
+      "etat": "tape"
+    },
+    {
+      "id": "d",
+      "t": 6.9,
+      "etat": "neutre"
+    },
+    {
+      "id": "d",
+      "t": 8.2,
+      "etat": "tape"
+    }
+  ],
+  "battement": {
+    "t0": 0.1323,
+    "periode": 0.572993
+  },
+  "deluge": {
+    "debut": 0.0,
+    "fin": 1.3,
+    "nombre": 260,
+    "vers_camera": 0.5,
+    "avance": 1.0
+  },
+  "gel": [
+    1.3,
+    4.7
+  ],
+  "drapeaux_deluge": [
+    {
+      "t": 2.5,
+      "n": 6,
+      "ecart": 0.13
+    }
+  ],
+  "messages": [
+    {
+      "de": "c",
+      "vers": "d",
+      "t": 5.29,
+      "texte": "Tu fais quoi ce soir ?",
+      "vol": 0.95
+    },
+    {
+      "de": "d",
+      "vers": "c",
+      "t": 6.43,
+      "texte": "Rien, pourquoi ?",
+      "vol": 0.95
+    },
+    {
+      "de": "c",
+      "vers": "d",
+      "t": 7.58,
+      "texte": "On se voit ?",
+      "vol": 0.95
+    },
+    {
+      "de": "d",
+      "vers": "c",
+      "t": 8.73,
+      "type": "points",
+      "vol": 0.9
+    }
+  ],
+  "flux": [
+    {
+      "de": "a",
+      "vers": "f",
+      "debut": 4.8,
+      "fin": 9.2,
+      "cadence": 1.4
+    },
+    {
+      "de": "e",
+      "vers": "b",
+      "debut": 5.0,
+      "fin": 9.2,
+      "cadence": 1.2
+    }
+  ],
+  "telephone": {
+    "apparition": 9.3,
+    "position": [
+      0.0,
+      0.8
+    ],
+    "hauteur": 1.72,
+    "taille": 1.0,
+    "couleur_coque": "#1B1B26",
+    "ecran": "",
+    "aspiration": [
+      9.5,
+      11.5
+    ],
+    "revelation": 11.59,
+    "accent": "#D6497F",
+    "accent2": "#3EA5A0"
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "az": -4,
+      "el": 6,
+      "d": 6.8,
+      "cible": [
+        0.05,
+        0.35,
+        1.9
+      ],
+      "lentille": 30,
+      "ease": "sine_inout"
+    },
+    {
+      "t": 1.3,
+      "az": -2,
+      "el": 7,
+      "d": 6.3,
+      "cible": [
+        0.05,
+        0.35,
+        1.85
+      ],
+      "ease": "sine_inout"
+    },
+    {
+      "t": 4.7,
+      "az": 6,
+      "el": 10,
+      "d": 5.6,
+      "cible": [
+        0.1,
+        0.3,
+        1.75
+      ],
+      "ease": "expo_out"
+    },
+    {
+      "t": 5.7,
+      "az": 14,
+      "el": 8,
+      "d": 3.7,
+      "cible": [
+        0.95,
+        -0.28,
+        1.22
+      ],
+      "lentille": 35,
+      "ease": "sine_inout"
+    },
+    {
+      "t": 9.0,
+      "az": -6,
+      "el": 8,
+      "d": 3.5,
+      "cible": [
+        0.95,
+        -0.28,
+        1.25
+      ],
+      "ease": "sine_inout"
+    },
+    {
+      "t": 9.95,
+      "az": -32,
+      "el": 16,
+      "d": 5.2,
+      "cible": [
+        0.0,
+        0.8,
+        1.6
+      ],
+      "ease": "sine_inout"
+    },
+    {
+      "t": 10.9,
+      "az": -24,
+      "el": 13,
+      "d": 4.6,
+      "cible": [
+        0.0,
+        0.8,
+        1.7
+      ],
+      "ease": "sine_inout"
+    },
+    {
+      "t": 11.65,
+      "az": 0,
+      "el": 17,
+      "d": 3.05,
+      "cible": [
+        0.0,
+        0.8,
+        1.72
+      ],
+      "lentille": 40,
+      "ease": "sine_inout"
+    },
+    {
+      "t": 12.5,
+      "az": 3,
+      "el": 16,
+      "d": 2.95,
+      "cible": [
+        0.0,
+        0.8,
+        1.72
+      ]
+    }
+  ],
+  "bloom": 0.25,
+  "echantillons": 32
+}

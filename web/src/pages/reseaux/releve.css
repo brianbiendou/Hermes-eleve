@@ -1,0 +1,44 @@
+/* Relevé à la demande (bouton Actualiser de l'en-tête d'un réseau) : la fraîcheur pendant et après, et l'avis sous l'en-tête. */
+@scope (body) to (.zone-atelier) {
+  .fraicheur.en-cours i { background: var(--violet); animation: releve-pouls 1.2s ease-in-out infinite; }
+  .fraicheur.partiel i { background: var(--orange); }
+  .fraicheur.echec i { background: var(--rouge); }
+  .fraicheur[title] { cursor: help; }
+  .bouton-releve:disabled { cursor: progress; opacity: 1; color: var(--violet); }
+  .bouton-releve:not(:disabled):hover { background: var(--survol); }
+
+  .avis-releve {
+    display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; padding: 12px 14px;
+    border: 1px solid var(--bord-fort); border-radius: 12px; background: var(--carte); min-width: 0;
+  }
+  .avis-releve .avis-icone { flex: none; margin-top: 2px; color: var(--texte-2); }
+  .avis-texte { display: grid; gap: 4px; min-width: 0; flex: 1 1 auto; font-size: 14.5px; line-height: 1.45; }
+  .avis-texte b { font-weight: 600; }
+  .avis-texte p { margin: 0; color: var(--texte-2); overflow-wrap: anywhere; }
+  .avis-texte small { overflow: hidden; color: var(--texte-3); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+  .avis-texte a { color: var(--texte); text-decoration: underline; }
+  .avis-commande { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .avis-commande code { padding: 3px 8px; border-radius: 7px; background: var(--carte-2); color: var(--texte); font-size: 13px; word-break: break-all; }
+  .avis-fermer { flex: none; margin: -4px -6px 0 0; }
+  .avis-releve.avis-en-cours { border-color: rgba(123, 97, 255, 0.4); background: var(--violet-doux); }
+  .avis-releve.avis-en-cours .avis-icone { color: #b7a8ff; }
+  .avis-releve.avis-connexion, .avis-releve.avis-alerte, .avis-releve.avis-vide { border-color: rgba(245, 165, 36, 0.45); background: var(--orange-doux); }
+  .avis-releve.avis-connexion .avis-icone, .avis-releve.avis-alerte .avis-icone, .avis-releve.avis-vide .avis-icone { color: var(--orange); }
+  .avis-releve.avis-erreur { border-color: rgba(242, 85, 95, 0.45); background: var(--rouge-doux); }
+  .avis-releve.avis-erreur .avis-icone { color: var(--rouge); }
+}
+@keyframes releve-pouls {
+  50% { opacity: 0.35; }
+}
+@media (max-width: 760px) {
+  @scope (body) to (.zone-atelier) {
+    .avis-releve { padding: 11px 12px; gap: 10px; }
+    .avis-texte { font-size: 14px; }
+  }
+}
+
+/* Lien vers la page du compte sur le réseau, à côté du profil dans l'en-tête. */
+@scope (body) to (.zone-atelier) {
+  .lien-compte { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border: 1px solid var(--bord); border-radius: 999px; color: var(--texte-2); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+  .lien-compte:hover { border-color: var(--bord-fort); color: var(--texte); }
+}

@@ -1,0 +1,79 @@
+/* Les styles de Hermes s'arrêtent à la zone de l'atelier, qui a les siens (atelier/atelier.css). */
+@scope (body) to (.zone-atelier) {
+/* Contrôles partagés : bascules, puces, champs, menus, modales, messages. */
+.bascule { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--bord); border-radius: 11px; background: var(--carte); }
+.bascule button {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px;
+  border: 0; border-radius: 8px; background: none; color: var(--texte-2); font-size: 15px; cursor: pointer; white-space: nowrap;
+}
+.bascule button:hover { color: var(--texte); }
+.bascule button[aria-pressed='true'] { background: var(--carte-2); color: var(--texte); box-shadow: inset 0 0 0 1px var(--bord-fort); }
+.bascule.petite { align-self: flex-start; }
+.bascule.petite button { height: 28px; padding: 0 10px; font-size: 14px; }
+.bascule.icones button { padding: 0 9px; }
+.jeton {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border: 1px solid var(--bord-fort);
+  border-radius: 8px; color: var(--texte-2); font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.puce {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px;
+  border: 1px solid var(--bord-fort); border-radius: 999px; background: none; color: var(--texte-2); font-size: 14px; cursor: pointer;
+}
+.puce[aria-pressed='true'] { color: var(--texte); background: var(--carte-2); border-color: var(--texte-3); }
+.puce-icone {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--bord-fort);
+  border-radius: 50%; background: none; cursor: pointer; opacity: 0.45;
+}
+.puce-icone[aria-pressed='true'] { opacity: 1; border-color: var(--texte-3); }
+.champ {
+  width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--bord-fort); border-radius: 10px;
+  background: var(--fond); color: var(--texte); font: inherit; color-scheme: dark;
+}
+.champ:focus { outline: 2px solid var(--violet); outline-offset: -1px; }
+.etiquette { display: flex; flex-direction: column; gap: 8px; color: var(--texte-2); font-size: 14px; }
+.case-texte { display: flex; align-items: center; gap: 10px; color: var(--texte-2); font-size: 14.5px; cursor: pointer; }
+.case-texte input { width: 17px; height: 17px; accent-color: var(--violet); }
+.aide { color: var(--texte-3); font-size: 13.5px; }
+.espace { flex: 1; }
+.recherche { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border: 1px solid var(--bord-fort); border-radius: 10px; background: var(--fond); color: var(--texte-3); }
+.recherche input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--texte); font: inherit; }
+.recherche:focus-within { outline: 2px solid var(--violet); outline-offset: -1px; }
+.plus { border: 0; background: none; color: var(--texte-2); font-size: 13px; cursor: pointer; padding: 4px; text-align: left; }
+.plus:hover { color: var(--texte); }
+
+.menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; width: 340px; max-height: 70vh; overflow-y: auto;
+  padding: 6px; border: 1px solid var(--bord-fort); border-radius: 12px; background: var(--carte); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+.menu button {
+  display: flex; align-items: center; gap: 6px; width: 100%; padding: 9px 12px; border: 0; border-radius: 8px;
+  background: none; font-size: 15px; text-align: left; cursor: pointer;
+}
+.menu button small { color: var(--texte-2); }
+.menu button svg { margin-left: auto; color: var(--texte-2); }
+.menu button:hover, .menu button[aria-selected='true'] { background: var(--carte-2); }
+.menu-separateur { height: 1px; margin: 6px 4px; background: var(--bord); }
+.menu .champ { margin: 4px 0 6px; }
+
+.modale-fond { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.6); }
+.modale { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+.modale-tete { display: flex; align-items: center; justify-content: space-between; }
+.modale-tete h2 { font-size: 20px; font-weight: 600; }
+.modale-pied { display: flex; justify-content: flex-end; gap: 10px; }
+.ligne-champs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choix-comptes { display: flex; flex-direction: column; gap: 10px; }
+.choix-comptes > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.choix-comptes small { width: 110px; color: var(--texte); font-size: 14px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 70; transform: translateX(-50%); max-width: calc(100vw - 32px);
+  padding: 12px 18px; border: 1px solid var(--bord-fort); border-radius: 12px; background: var(--carte-2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); font-size: 14.5px;
+}
+
+@media (max-width: 900px) {
+  .ligne-champs { grid-template-columns: 1fr; }
+  .menu { width: min(340px, calc(100vw - 32px)); }
+}
+
+}

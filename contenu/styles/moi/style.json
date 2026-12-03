@@ -1,0 +1,545 @@
+{
+  "nom": "Mon style par défaut",
+  "pole": "moi",
+  "famille": "marque",
+  "version": 1,
+  "creeLe": "2026-12-03",
+  "description": "Style par défaut des vidéos réseaux (type reseaux) : face caméra en écran partagé, papier à grains blanc en haut où une vraie interface se construit mot par mot, caméra fixe en bas avec jump cuts serrés, sous-titres monospace en pastille sombre à cheval sur la jointure. À adapter avec /style moi.",
+  "createur": {
+    "nom": "Ma marque",
+    "niche": "voir contenu/poles.json > niche (skill /niche)",
+    "presentation": "À remplir : comment tu te présentes à l'écran en une phrase, quand c'est naturel"
+  },
+  "format": {
+    "ratio": "9:16",
+    "largeur": 1080,
+    "hauteur": 1920,
+    "ips": 30,
+    "duree_cible_s": [
+      45,
+      60
+    ],
+    "debit_parole_mots_par_s": [
+      4,
+      4.5
+    ],
+    "livraison": {
+      "largeur": 2160,
+      "hauteur": 3840,
+      "rendu": "hyperframes --resolution portrait-4k --quality delivery",
+      "copie_1080": true,
+      "regle": "ultra net : caméra renormalisée en pleine définition, captures en 2x, aucun agrandissement flou"
+    }
+  },
+  "mise_en_page": {
+    "defaut": "ecran-partage",
+    "jointure_y": 1177,
+    "zone_haute": {
+      "y": 0,
+      "hauteur_px": 1177,
+      "fond": "papier",
+      "contenu_entre_y": [
+        100,
+        1110
+      ]
+    },
+    "liseré": {
+      "y": 1177,
+      "epaisseur_px": 9,
+      "couleur": "#FFFFFF",
+      "couleur_reference": "#F9F5F2",
+      "ombre_sur_papier_css": "0 -1px 0 rgba(0,0,0,0.10)"
+    },
+    "zone_camera": {
+      "y": 1186,
+      "hauteur_px": 734,
+      "largeur_px": 1080,
+      "coins": 0,
+      "ombre": "aucune"
+    },
+    "dispositions": {
+      "ecran-partage": {
+        "part_du_temps": "75 à 80 %",
+        "description": "papier en haut (illustration), caméra pleine largeur en bas, sous-titre sur la jointure"
+      },
+      "plein-papier": {
+        "quand": [
+          "respiration au moment fort (environ 5 s)",
+          "appel à l'action final"
+        ],
+        "sous_titre_centre_y": 1400
+      },
+      "plein-visage": {
+        "quand": [
+          "jamais à l'ouverture (hook.ouverture : écran partagé dès la première image)",
+          "variante : dernière phrase en gros plan"
+        ],
+        "echelle_image": "celle qui garde la tête entière dans le 1080x1920 (cadrage_camera), jamais un zoom qui coupe le crâne ou le menton",
+        "sous_titre_centre_y": 1177
+      }
+    },
+    "cadrage_camera": {
+      "regle": "La prise est recadrée en 1080x734 (object-fit: cover), échelle proche de 1, et placée pour que toute la tête tienne dans la zone, des cheveux au menton, avec de l'air au-dessus : haut des cheveux 50 à 76 px sous le haut du panneau, menton au moins 90 px au-dessus du bas de l'image, axe du visage vers x 530. Jamais un zoom qui coupe le crâne ou le menton.",
+      "haut_de_tete_y": [
+        1236,
+        1262
+      ],
+      "yeux_y": 1500,
+      "axe_visage_x": 530,
+      "tete_entiere_part_hauteur_zone": [
+        0.62,
+        0.72
+      ],
+      "largeur_lunettes_ou_yeux_px": [
+        170,
+        210
+      ],
+      "tete_jamais_coupee_en_haut": true,
+      "menton_jamais_coupe": true
+    },
+    "camera_forme": "Panneau pleine largeur aux coins droits. Une forme choisie dans le Recorder (projet.camera) prime.",
+    "mouvements_du_panneau": {
+      "entree": {
+        "de": "bas de l'image (y 1920)",
+        "duree_s": 0.65,
+        "ease": "expo.out",
+        "note": "90 % du trajet en 0,3 s ; le sous-titre est collé au bord haut du panneau et monte avec lui"
+      },
+      "sortie": {
+        "vers": "bas de l'image",
+        "duree_s": 0.5,
+        "ease": "power3.inOut",
+        "note": "le sous-titre descend avec le panneau, puis reprend sa place de plein papier (y 1400)"
+      },
+      "retour": {
+        "duree_s": 0.73,
+        "ease": "expo.out"
+      },
+      "vers_plein_visage": {
+        "duree_s": 0.53,
+        "ease": "power2.inOut",
+        "note": "le bord haut du panneau monte jusqu'à y 0 pendant que l'image passe de 100 à 164,5 %"
+      },
+      "variante_papier_qui_descend": {
+        "duree_s": 0.45,
+        "ease": "expo.out",
+        "note": "depuis le plein visage : le papier descend du haut et la caméra se réduit au panneau bas"
+      }
+    }
+  },
+  "rythme": {
+    "camera": "fixe, une seule prise cadrée une fois : jump cuts secs, jamais de fondu sur la caméra",
+    "resserrer": "aucun blanc : la vidéo démarre sur le premier mot, aucun silence en début ni en fin, moins de 0,12 s entre deux mots, mesuré sur l'enveloppe audio (silencedetect), pas seulement sur Whisper ; un mot ou un début de mot dit deux fois d'affilée : on coupe la première fois.",
+    "jump_cut_toutes_les_s": [
+      1.1,
+      2.8
+    ],
+    "nouvelle_scene_zone_haute_toutes_les_s": [
+      3,
+      7
+    ],
+    "nouvel_element_toutes_les_s": [
+      0.5,
+      1
+    ],
+    "regle": "un élément nouveau ou un nouvel état apparaît sur le mot qui le nomme, à l'image près",
+    "changement_de_scene": "coupe sèche vers le papier vide pendant 1 à 3 images (jusqu'à 0,5 s), puis la nouvelle scène entre"
+  },
+  "zooms": {
+    "camera": {
+      "punch_in": "léger et rare (x1,06 à x1,10 sur un mot fort), jamais un zoom qui coupe la tête",
+      "zoom_lent": false,
+      "tremble": false,
+      "note": "le dynamisme vient surtout de la zone haute"
+    },
+    "carte_du_hook": {
+      "de": 1,
+      "a": 1.065,
+      "duree_s": 0.6,
+      "ease": "power1.out",
+      "quand": "dès la première image, en écran partagé"
+    },
+    "punch_in_incrustation": {
+      "echelle": [
+        1.27,
+        1.5
+      ],
+      "defaut": 1.35,
+      "duree_s": [
+        0.45,
+        0.7
+      ],
+      "ease": "power2.out",
+      "ancre": "le détail montré (barre d'adresse, barre d'état, une carte)",
+      "note": "le cadre de la carte reste fixe, le contenu grossit et le reste glisse hors cadre"
+    },
+    "dezoom_incrustation": {
+      "a": 1,
+      "duree_s": 0.45,
+      "ease": "power2.out"
+    },
+    "plein_visage": {
+      "de": 1,
+      "a": 1.645,
+      "duree_s": 0.53,
+      "ease": "power2.inOut",
+      "quand": "variante, au plus une fois, pour la dernière phrase"
+    },
+    "papier": "jamais zoomé ni déplacé"
+  },
+  "sous_titres": {
+    "police": "JetBrains Mono",
+    "fichier": "assets/polices/JetBrainsMono-Variable.ttf",
+    "graisse": 800,
+    "taille_px": 60,
+    "approche_px": -2,
+    "hauteur_capitale_px": 44,
+    "casse": "majuscules",
+    "pastille": {
+      "fond": "#111010",
+      "hauteur_px": 69,
+      "rayon_px": 8,
+      "marge_x_px": 12,
+      "ombre_css": "0 10px 30px rgba(0,0,0,0.45)",
+      "largeur": "texte + 24 px"
+    },
+    "couleurs": {
+      "mot_dit": "#FDFBF9",
+      "autres_mots": "#8A8A8A",
+      "mot_cle": "#61A6FC"
+    },
+    "mot_cle": "chiffres, noms d'outils et le mot qui porte l'idée (1 ou 2 par phrase) : bleu clair tant qu'il n'est pas dit ou une fois dit, blanc pendant qu'il est dit",
+    "position": {
+      "centre_y_ecran_partage": 1177,
+      "centre_y_plein_papier": 1400,
+      "centre_x": 540,
+      "pendant_mouvement_du_panneau": "collé au bord haut du panneau"
+    },
+    "a_cheval_sur_jointure": true,
+    "groupage": {
+      "mots_max": 3,
+      "caracteres_max": 16,
+      "coupure_apres_ponctuation": true,
+      "mot_long_seul": true
+    },
+    "apparition": "le groupe apparaît sur l'image où commence son premier mot et reste jusqu'au groupe suivant",
+    "animation": "aucune : pas de pop, pas de glissé, pas d'échelle ; seul le mot dit change de couleur",
+    "pendant_le_glitch": "glitché avec le reste de l'image"
+  },
+  "titre_hook": {
+    "police": "Plus Jakarta Sans",
+    "fichier": "assets/polices/plus-jakarta-sans-800-normal.woff2",
+    "graisse": 800,
+    "taille_px": 100,
+    "interligne_px": 114,
+    "approche_em": -0.03,
+    "couleur": "#161518",
+    "haut_de_capitale_y": [
+      172,
+      224
+    ],
+    "lignes": [
+      1,
+      2
+    ],
+    "mot_cle": "en bleu #268EFC souligné d'une barre arrondie de 9 px (ou en blanc dans une pastille bleue #268EFC, rayon 14 px) ; un mot peut être barré d'un trait bleu tracé de gauche à droite",
+    "quand": "présent dès la première image, en haut, pendant le hook seulement"
+  },
+  "couleurs": {
+    "papier": "#F3F2EF",
+    "texte": "#161518",
+    "accent": "#268EFC",
+    "mot_cle_sous_titre": "#61A6FC",
+    "pastille_sous_titre": "#111010",
+    "mots_gris": "#8A8A8A",
+    "carte": "#FFFFFF",
+    "carte_fond_secondaire": "#F6F7FA",
+    "carte_sombre": "#1B1917",
+    "texte_gris_carte": "#6D6C6F",
+    "rouge": "#E4464B",
+    "vert": "#1CA058",
+    "vert_doux": "#5FAA64",
+    "jaune": "#D2A62C",
+    "bleu_nuit": "#2D3A5F",
+    "glitch_rouge": "#FF2A3C",
+    "glitch_cyan": "#16E0FF"
+  },
+  "polices": {
+    "textes_a_l_ecran": {
+      "famille": "Plus Jakarta Sans",
+      "graisses": [
+        700,
+        800
+      ],
+      "fichiers": [
+        "assets/polices/plus-jakarta-sans-700-normal.woff2",
+        "assets/polices/plus-jakarta-sans-800-normal.woff2"
+      ],
+      "licence": "SIL OFL 1.1 (Google Fonts)",
+      "usage": "police par défaut de tous les textes affichés (titres, hook, phrases à l'écran, cartes de texte), graisse 800, interlettrage serré, mot clé dans une pastille bleu très clair"
+    },
+    "sous_titres": {
+      "famille": "JetBrains Mono",
+      "graisse": 800,
+      "fichier": "assets/polices/JetBrainsMono-Variable.ttf",
+      "licence": "SIL OFL 1.1 (assets/polices/OFL-JetBrainsMono.txt)",
+      "pourquoi": "monospace grasse, très lisible en petit"
+    },
+    "titres_et_interfaces": {
+      "famille": "Inter",
+      "graisses": [
+        600,
+        700,
+        800,
+        900
+      ],
+      "variation_titres": "\"opsz\" 32",
+      "fichier": "assets/polices/Inter-Variable.ttf",
+      "licence": "SIL OFL 1.1 (assets/polices/OFL-Inter.txt)",
+      "pourquoi": "interfaces, maquettes et chiffres géants"
+    },
+    "code_tickets_commandes": {
+      "famille": "JetBrains Mono",
+      "graisses": [
+        500,
+        700
+      ]
+    }
+  },
+  "fond": {
+    "papier": "assets/papier/papier-blanc.png",
+    "tuile": "assets/papier/papier-blanc-tuile.png",
+    "fabrique_par": "assets/papier/fabriquer.py",
+    "description": "papier aquarelle blanc, texture fixe (jamais animée, jamais zoomée) : bosses de 10 à 40 px éclairées d'en haut à gauche (environ 3 niveaux), grain fin (1,7 niveau), plages lentes de 300 à 600 px (4 niveaux), un peu plus sombre vers le bas (environ 10 niveaux)",
+    "moyenne": "#F3F2EF",
+    "haut": "#F4F3F0",
+    "bas": "#EBEAE7"
+  },
+  "incrustations": {
+    "carte": {
+      "largeur_px": [
+        920,
+        960
+      ],
+      "marges_x_px": [
+        40,
+        70
+      ],
+      "rayon_px": 30,
+      "rayon_grandes_cartes_px": [
+        36,
+        46
+      ],
+      "ombre_css": "0 12px 40px rgba(0,0,0,0.30)",
+      "fond": [
+        "#FFFFFF",
+        "#1B1917"
+      ]
+    },
+    "nature": [
+      "tes vraies interfaces et tes vrais résultats (captures recadrées dans une carte)",
+      "maquettes plates façon iOS et macOS en Inter : notifications, barres de progression, cartes de stats, calendrier, fenêtre de navigateur ou de terminal (3 pastilles de fenêtre)",
+      "objets « autocollant » : dessin noir et blanc rehaussé de bleu #268EFC, liseré blanc découpé, ombre au sol floue",
+      "icônes d'applis carrées arrondies avec ombre (3D léger), logos des vrais outils cités",
+      "chiffres géants noirs (Inter 900) et compteurs"
+    ],
+    "entree_pop": {
+      "echelle_de": 0.85,
+      "opacite_de": 0,
+      "y_de_px": 15,
+      "duree_s": 0.2,
+      "ease": "back.out(1.7)"
+    },
+    "entree_floue": {
+      "flou_de_px": 12,
+      "duree_s": 0.15,
+      "ease": "power2.out",
+      "note": "variante pour une carte qui arrive"
+    },
+    "cascade_s": [
+      0.07,
+      0.13
+    ],
+    "sortie": {
+      "type": "fondu",
+      "duree_s": 0.2,
+      "ease": "power1.out"
+    },
+    "morph": {
+      "duree_s": [
+        0.3,
+        0.4
+      ],
+      "ease": "power2.inOut",
+      "note": "une carte qui rétrécit vers un coin, un élément qui passe d'une scène à la suivante"
+    },
+    "rotation_3d_y": {
+      "sortie_s": 0.17,
+      "entree_s": 0.37,
+      "ease": "power2.out",
+      "note": "une carte qui se retourne pour en devenir une autre"
+    },
+    "compteur": "roulement mécanique chiffre par chiffre (0,3 à 0,6 s) ou comptage rapide ; uniquement des chiffres réels",
+    "gestes_a_la_main": {
+      "couleur": "#268EFC",
+      "epaisseur_px": [
+        6,
+        8
+      ],
+      "bouts": "ronds",
+      "formes": [
+        "cercle autour",
+        "flèche",
+        "soulignement",
+        "trait barré"
+      ],
+      "trace_s": [
+        0.3,
+        0.45
+      ],
+      "ease": "power1.inOut",
+      "marqueur_noir": "rature d'une ligne"
+    },
+    "anneau_focus": {
+      "epaisseur_px": 4,
+      "couleur": "#268EFC",
+      "decalage_px": 10,
+      "rayon_px": "rayon de la carte + 10"
+    },
+    "surligneur": {
+      "couleur": "#258DFC",
+      "texte": "#FFFFFF",
+      "duree_s": 0.45,
+      "sens": "de gauche à droite"
+    },
+    "texte_tape": "lettre par lettre (barre d'adresse, champ de recherche, prompt court), curseur de souris réel qui clique",
+    "etiquette": {
+      "fond": "#FFFFFF",
+      "hauteur_px": 76,
+      "rayon_px": 38,
+      "police": "Inter 700 38 px",
+      "rotation_deg": [
+        -4,
+        4
+      ],
+      "entree": "pop avec rebond"
+    },
+    "badge_bleu": {
+      "fond": "#268EFC",
+      "texte": "#FFFFFF",
+      "hauteur_px": 72,
+      "rayon_px": 36,
+      "police": "Inter 800 38 px",
+      "rotation_deg": -4
+    }
+  },
+  "illustrations": {
+    "regle": "une scène par idée, une nouvelle toutes les 3 à 7 s (8 à 15 pour 50 s) ; dans chaque scène un élément nouveau toutes les 0,5 à 1 s, posé sur le mot qui le nomme ; tout est centré dans la zone haute entre y 100 et y 1110",
+    "sources": "les vraies images d'abord (voir /montage, « Les vraies images ») : tes interfaces et tes résultats, captures web réelles, photos libres ; jamais l'interface, la mascotte ni les visuels d'un autre créateur",
+    "plan_3d_blender": "facultatif : seulement un objet 3D léger posé sur le papier (icône, appareil) ; pas de plan 3D plein cadre dans ce style"
+  },
+  "mises_en_situation": "pas de scène de vie plein cadre : la situation est racontée par des objets « autocollant » et des interfaces posés sur le papier (un fil rouge d'un bout à l'autre, par exemple un même objet qui se transforme)",
+  "transitions": {
+    "glitch": {
+      "quand": "une seule fois par vidéo, à la fin de la première phrase du hook (sur le passage au deuxième temps du hook)",
+      "duree_s": 0.2,
+      "images": 6,
+      "decalage_rvb_px": [
+        10,
+        20
+      ],
+      "tranches_horizontales": true,
+      "liseres_bords": [
+        "#FF2A3C",
+        "#16E0FF"
+      ],
+      "sur": "toute l'image, sous-titre compris"
+    },
+    "entre_scenes": "coupe sèche vers le papier vide (1 à 3 images), puis entrée pop ou floue",
+    "dans_une_scene": "pop, morph, gestes à la main ; jamais de fondu enchaîné long",
+    "glisse_lateral": {
+      "duree_s": 0.2,
+      "ease": "power2.in",
+      "note": "rare : toute la scène sort à gauche"
+    },
+    "camera": "jump cuts secs uniquement"
+  },
+  "hook": {
+    "ouverture": {
+      "regle": "Dès la première image, écran partagé : le motion design du hook en haut sur le papier (titre très gras avec le mot bleu, la vraie interface qui bouge tout de suite) et ta tête en bas dans le panneau caméra, sous-titre sur la jointure. Jamais d'ouverture en plein papier sans visage ni en plein visage seul.",
+      "disposition": "ecran-partage",
+      "transition_vers_anime": "aucune : l'écran partagé est là dès la première image ; le glitch unique se place au passage du premier au deuxième temps du hook"
+    },
+    "defaut": "Écran partagé dès la première image : en haut le titre du hook et la vraie interface qui montre la promesse, en mouvement tout de suite ; en bas toi face caméra, tête entière, qui dis la première phrase.",
+    "variantes": [],
+    "interdit": "ouvrir sur du motion design sans visage (plein papier) ou sur toi seul en plein écran : la première image montre les deux, l’animation en haut et ta tête en bas",
+    "premiere_image": "écran partagé : en haut le motion design du hook déjà en mouvement, en bas toi face caméra, tête entière, déjà en train de parler (la coupe commence sur ton premier mot)",
+    "intro_choc": "Intro puissante dès la première image : éclats de verre qui volent et flash blanc à l'image 0, typo énorme qui claque mot par mot (mot clé en couleur), traits de vitesse et ondes sur les mots forts, secousses ; ta tête visible dès la première image (exemple : kit-montage/gen.py)."
+  },
+  "camera_fond_vert": {
+    "quand": "Caméra enregistrée par le Recorder en « Forme seule sur fond vert » (projet.json, camera.fondVert: true).",
+    "fichier": "vidéo carrée, la forme de la caméra seule (blob vivant, cercle, etc.) sur fond #00FF00 uni, son du micro gardé",
+    "incrustation": "chroma key sur #00FF00 (similarité ~0,12, flou de bord ~0,05), puis la forme se pose sur l'écran partagé : le papier et l'interface restent en fond, pas de panneau fixe en bas",
+    "taille": "environ 40 à 46 % de la largeur (la forme reste lisible, jamais plus de la moitié de l'écran)",
+    "position": "elle bouge sur l'écran selon l'explication : au-dessus de l'interface quand elle montre, au coin ou au centre pour un mot fort, à côté de l'élément qu'elle commente ; jamais masquer le titre du hook ni le sous-titre",
+    "mouvement": "déplacements d'entrée avec ressort (power3.out, 0,5 à 0,7 s) au mot qui change de place, jamais plus de 1 déplacement par phrase ; pas de zoom sur la forme",
+    "sous_titres": "restent en bas, sur la même ligne que la caméra quand elle est en bas, sinon au centre bas",
+    "source": "contenu/projets/<slug>/rushes/prise-*-camera.* ou la prise libre, sans chroma à refaire côté Recorder"
+  },
+  "son": {
+    "voix": {
+      "lufs_integres": -14,
+      "crete_dbtp": -1,
+      "lra_lu": [
+        1.5,
+        3.5
+      ],
+      "note": "voix compressée et très régulière, devant tout"
+    },
+    "musique": "Musique de fond légère et libre de droits : assets/sons/musiques/ (licences dans assets/sons/credits.json), normalisée à -14 LUFS puis -20 dB, bouclée sur toute la vidéo, ducking léger sous la voix, fondu de sortie 0,4 s ; on l'entend légèrement, jamais par-dessus la voix. Par défaut : mixkit-a-happy-child.mp3.",
+    "musique_tendance": "aucune incrustée ; la publication peut ajouter un son dans l'appli (garder vN-sans-musique.mp4)",
+    "bruitages": "Légers : 4 à 8 par minute, un au plus par phrase, 14 à 20 dB sous la voix, jamais en fort. Banque : assets/sons/bruitages/.",
+    "musique_defaut": "mixkit-a-happy-child.mp3",
+    "banque": "assets/sons/ (bruitages/ à -20 LUFS momentané, musiques/ à -14 LUFS, credits.json)"
+  },
+  "fin": {
+    "type": "action réelle montrée, pas de carte figée",
+    "regle": "Dernière phrase : la caméra sort par le bas (ou passe en plein visage pour une phrase) ; en plein papier, on voit le geste de l'appel à l'action : le lien en bio entouré à la main sur une vraie capture de ton profil, un mot tapé lettre par lettre dans un champ de commentaire neutre, ou ta vraie page ; un curseur clique. Une seule invitation, qui découle de la vidéo (contenu/CONVERSION.md).",
+    "arret": "0,2 à 0,6 s après le dernier mot, fondu du son, dernière image sur le geste de l'appel à l'action (plein papier, carte au centre)",
+    "sous_titres": "gardés en plein papier ; facultatifs pendant une dernière phrase en plein visage"
+  },
+  "regles": [
+    "Toi dès la première image, en bas dans le panneau caméra, avec le motion design du hook qui bouge déjà au-dessus ; jamais de plein papier sans visage ni de plein visage seul à l'ouverture.",
+    "Jamais de tiret cadratin ni demi-cadratin dans un texte affiché ou dit.",
+    "On peut reprendre la grammaire de montage d'un autre créateur, jamais son identité : ni son nom, ni son logo, ni sa mascotte, ni ses visuels, ni ses URL.",
+    "Le papier est fixe, jamais animé ni zoomé.",
+    "Le dynamisme vient de la zone haute (un élément par mot) et des jump cuts serrés ; jamais un zoom qui coupe la tête.",
+    "Le contenu de la zone haute reste entre y 100 et y 1110 ; la pastille de sous-titre (y 1143 à 1211) ne couvre jamais le visage, qui commence au moins 50 px sous la jointure.",
+    "Ligne éditoriale : on montre le résultat ; pas de titres « Étape N », pas de prompt ni de commande à recopier à l'écran.",
+    "Aucun chiffre inventé dans un compteur ou une carte, aucune clé ni donnée personnelle à l'écran."
+  ],
+  "notes": [
+    {
+      "le": "2026-12-03",
+      "texte": "Style par défaut livré avec Hermes. Tes retours qui valent pour toutes les vidéos s'ajoutent ici (date, ta citation, ce qui change)."
+    }
+  ],
+  "prise": {
+    "derniere_tentative": "garder la dernière tentative complète de chaque phrase (souvent la meilleure), sinon la précédente si elle est ratée",
+    "retirer": "essais, faux départs, bugs, hésitations, blancs, parasites",
+    "vitesse": {
+      "atempo": [
+        1.05,
+        1.1
+      ],
+      "blancs_s": [
+        0.05,
+        0.12
+      ]
+    },
+    "etalonnage": {
+      "ffmpeg": "eq=contrast=1.08:saturation=1.10:gamma=0.98,curves=m='0/0 0.08/0.05 0.22/0.19 0.5/0.5 0.75/0.77 0.94/0.955 1/1',vibrance=0.10,unsharp=5:5:0.35:3:3:0.0",
+      "regle": "un peu plus de contraste et de couleur sans faire faux, peau naturelle jamais orange, noirs denses mais pas bouchés ; luminance moyenne du visage entre 60 et 85 ; comparer avant et après (kit-montage/prep_camera.py --controle)."
+    }
+  }
+}

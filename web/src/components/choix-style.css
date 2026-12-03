@@ -1,0 +1,19 @@
+/* Choix du style de montage : deux grandes options, utilisées dans la fenêtre Refaire (Hermes) et dans le Recorder (atelier).
+   Classes à part (choix-style-*) avec les jetons communs : le même rendu des deux côtés de la bordure .zone-atelier. */
+.choix-style { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.choix-style-option {
+  display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding: 12px 14px; text-align: left; cursor: pointer;
+  border: 1px solid var(--bord-fort); border-radius: 12px; background: var(--carte-2); color: var(--texte); font: inherit;
+}
+.choix-style-option svg { flex: none; margin-top: 2px; color: var(--texte-3); }
+.choix-style-option > span { display: grid; gap: 3px; min-width: 0; }
+.choix-style-option b { font-size: 14.5px; font-weight: 600; }
+.choix-style-option small { color: var(--texte-2); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.choix-style-option:hover:not(:disabled) { border-color: var(--texte-3); }
+.choix-style-option[aria-checked='true'] { border-color: var(--violet); background: var(--violet-doux); box-shadow: inset 0 0 0 1px var(--violet); }
+.choix-style-option[aria-checked='true'] svg { color: #b7a8ff; }
+.choix-style-option:disabled { cursor: not-allowed; opacity: 0.5; }
+.choix-style-option:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .choix-style { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,22 @@
+{
+  "poles": [
+    {
+      "id": "moi",
+      "nom": "Ma marque",
+      "plan": "moi",
+      "couleur": "#7c5cff",
+      "description": "À remplir : en une phrase, ce que ta marque montre et à qui elle parle.",
+      "style": "styles/moi",
+      "niche": {
+        "description": "À remplir : ta niche en deux ou trois phrases (sujets, public, ce que tu vends ou veux faire faire).",
+        "sujets": [],
+        "motsCles": {}
+      },
+      "comptes": [
+        { "plateforme": "instagram", "nom": "Ma marque" },
+        { "plateforme": "tiktok", "nom": "Ma marque" },
+        { "plateforme": "youtube-shorts", "nom": "Ma marque" }
+      ]
+    }
+  ]
+}

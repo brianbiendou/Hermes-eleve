@@ -1,0 +1,83 @@
+node_modules/
+web/dist/
+
+# Clés et réglages : jamais dans git (.env.example, lui, est le modèle à copier)
+.env
+.env.*
+!.env.example
+
+# Contrat de préparation de cette copie (interne)
+ELEVE-CONTRAT.md
+
+# Contenu de production : les vidéos restent sur le disque, hors git
+contenu/projets/*/rushes/
+contenu/projets/*/montage/
+contenu/projets/*/versions/*.mp4
+contenu/.captures/
+donnees/atelier/
+outils/blender/personnages/
+outils/blender/animations/
+donnees/taches/
+
+# Dossier d'archives par défaut de l'archiveur (HERMES_ARCHIVES dans .env pour le mettre ailleurs)
+archives/
+
+# Miniatures de la veille : retéléchargées par les relevés
+donnees/veille/*/miniatures/
+
+# Profil Chrome de la veille et des captures web (tes sessions TikTok, Instagram) : jamais dans git
+donnees/navigateur/
+
+# Travaux de Claude en arrière-plan : état et journal, propres à ce PC
+donnees/travaux/
+
+# Dossiers de publication : les vidéos restent sur le PC, jamais dans git
+contenu/projets/*/publication/**/*.mp4
+
+# Santé des robots : réécrite à chaque passage
+donnees/automatisations/jobs/
+
+# Captures des étapes (bureau et téléphone) : regardées sur le disque, jamais dans git
+/captures/
+
+# Réponses brutes de la veille : volumineuses, avec des liens signés
+contenu/veille/**/brut/
+# État des relevés lancés par le bouton Actualiser
+donnees/releves/
+
+# Vidéos et sons : restent sur le disque
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.aac
+*.mp3
+*.wav
+*.flac
+# sauf les petits sons des styles de montage (quelques Mo)
+!contenu/styles/**/*.wav
+!contenu/styles/**/*.mp3
+
+# Fichiers de travail régénérables
+__pycache__/
+*.pyc
+*.log
+.hyperframes/
+
+# Clés, certificats, sessions
+*.pem
+*.p8
+*.p12
+*.keystore
+*.jks
+credentials*.json
+token*.json
+client_secret*.json
+
+# Fichiers temporaires
+*.tmp.mjs
+
+# Vidéos finies regroupées par le montage (liens vers versions/)
+livraison/
+contenu/styles/moi/assets/sons/musiques/*.mp3

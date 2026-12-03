@@ -1,0 +1,14 @@
+{
+  "marques": [
+    {
+      "id": "moi",
+      "nom": "Ma marque",
+      "couleur": "#7c5cff",
+      "comptes": [
+        { "plateforme": "instagram", "handle": null, "cap": 3, "buffer": { "canal": null, "nom": null } },
+        { "plateforme": "tiktok", "handle": null, "cap": 3, "buffer": { "canal": null, "nom": null } },
+        { "plateforme": "youtube-shorts", "handle": null, "cap": 3, "buffer": { "canal": null, "nom": null } }
+      ]
+    }
+  ]
+}

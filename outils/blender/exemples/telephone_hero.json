@@ -1,0 +1,11 @@
+{
+  "ecran": "",
+  "couleur_coque": "#2A2530",
+  "accent": "#B04BFF",
+  "accent2": "#2EE6C5",
+  "mouvement": "orbite",
+  "fond": "etoile",
+  "titre": "Mon appli",
+  "sous_titre": "Ce qu’elle fait pour toi",
+  "duree": 5.0
+}

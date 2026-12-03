@@ -1,0 +1,16 @@
+{
+  "ecran": "",
+  "couleur_coque": "#E9E4F5",
+  "accent": "#8B5CF6",
+  "accent2": "#F5A524",
+  "postits": ["Appeler Julie", "Anniv maman 23 juin", "Sortir les poubelles", "Idée d'appli !",
+              "Clés chez Léa", "Acheter du pain", "Rendre le livre", "Payer la cantine",
+              "Réserver le resto", "Arroser les plantes", "Mot de passe ?", "Rappel vaccin"],
+  "tickets": [["RDV dentiste", "mardi 14h30"], ["Train pour Lyon", "voiture 14, place 62"],
+              ["Pressing", "à récupérer jeudi"], ["Contrôle technique", "le 12 novembre"]],
+  "codes": [["Wi-Fi maison", "Soleil42!"], ["Code porte", "4821B"], ["Casier sport", "0907"],
+            ["Parking", "B2, place 47"]],
+  "nombre": 170,
+  "durees": {"tempete": 1.5, "tornade": 3.5, "aspiration": 2.8, "rangement": 1.2},
+  "phases": []
+}

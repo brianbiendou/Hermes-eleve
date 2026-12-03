@@ -1,0 +1,23 @@
+/* Dernières vidéos : les mêmes cartes que les Inspirations, un fil filtré par compte et par période. */
+@scope (body) to (.zone-atelier) {
+  .bloc-dernieres { margin-top: 22px; padding: 20px 22px 22px; }
+  .bloc-dernieres .filtres { margin-bottom: 14px; }
+  .ligne-compte { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0 0 16px; color: var(--texte-2); font-size: 14px; }
+  .ligne-compte a { color: var(--texte); font-weight: 600; }
+  .ligne-compte a:hover { text-decoration: underline; }
+  .ligne-compte .note-compte { flex-basis: 100%; color: var(--texte-3); }
+}
+@media (max-width: 760px) {
+  @scope (body) to (.zone-atelier) {
+    .bloc-dernieres { padding: 16px 14px 18px; }
+    .bloc-dernieres .champ.choix-compte { width: 100%; }
+  }
+}
+/* Trois onglets sur un téléphone : sans leurs icônes, ils tiennent sur la largeur sans couper « Dernières vidéos ».
+   (Plus précis que .onglets-reseau de reseaux.css, chargé après ce fichier.) */
+@media (max-width: 480px) {
+  @scope (body) to (.zone-atelier) {
+    .entete-reseau .onglets-reseau { gap: 18px; }
+    .entete-reseau .onglets-reseau a svg { display: none; }
+  }
+}

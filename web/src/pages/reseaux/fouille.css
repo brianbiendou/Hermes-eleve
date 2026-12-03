@@ -1,0 +1,37 @@
+/* Trouvé en fouillant (Inspirations Instagram) : les mêmes cartes, une ligne sur la dernière fouille, les comptes qui reviennent. */
+@scope (body) to (.zone-atelier) {
+  .bloc-fouille { margin-top: 22px; padding: 20px 22px 22px; }
+  .bloc-fouille h2 { display: flex; align-items: center; gap: 9px; }
+  .bloc-fouille code { padding: 1px 6px; border-radius: 6px; background: var(--carte-2); font-size: 13px; word-break: break-all; }
+  .ligne-fouille { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -4px 0 14px; color: var(--texte-3); font-size: 13.5px; }
+  .ligne-fouille span:first-child { color: var(--texte-2); }
+  .filtres-fouille { margin-bottom: 14px; }
+  .bloc-fouille .champ.choix-requete { max-width: 320px; }
+  .bloc-fouille .champ.tri-fouille { margin-left: auto; }
+  .suggestions-comptes { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--bord); }
+  .suggestions-comptes h3 { font-size: 16px; font-weight: 600; }
+  .suggestions-comptes .aide { margin-top: 4px; font-size: 14px; }
+  .suggestions-comptes ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .suggestion { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 4px; border-bottom: 1px solid var(--bord); font-size: 15px; }
+  .suggestion .initiale { flex: none; }
+  .suggestion-qui { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; line-height: 1.25; }
+  .suggestion-qui a { overflow: hidden; color: var(--texte); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .suggestion-qui a:hover { text-decoration: underline; }
+  .suggestion-qui small, .suggestion-chiffres small { overflow: hidden; color: var(--texte-3); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+  .suggestion-chiffres { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; flex: 0 1 auto; line-height: 1.25; }
+  .suggestion-chiffres small:first-child { color: var(--texte-2); }
+  .bouton.suivre { flex: none; height: 32px; padding: 0 11px; font-size: 14px; }
+}
+@media (max-width: 760px) {
+  @scope (body) to (.zone-atelier) {
+    .bloc-fouille { padding: 16px 14px 18px; }
+    .bloc-fouille .champ.choix-requete { width: 100%; max-width: none; }
+    .bloc-fouille .champ.tri-fouille { margin-left: 0; }
+    .suggestions-comptes ul { grid-template-columns: 1fr; }
+    .suggestion { flex-wrap: wrap; }
+    /* Le nom prend la place qui reste : « Suivre » reste sur la ligne du compte, les chiffres passent dessous en entier. */
+    .suggestion-qui { flex: 1 1 0; }
+    .suggestion-chiffres { order: 3; flex-basis: 100%; align-items: flex-start; padding-left: 30px; }
+    .suggestion-chiffres small { white-space: normal; }
+  }
+}

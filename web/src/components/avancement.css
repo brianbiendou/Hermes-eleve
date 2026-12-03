@@ -1,0 +1,29 @@
+.avancement { display: grid; gap: 14px; }
+.avancement-etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.avancement-etape { display: flex; align-items: flex-start; gap: 10px; color: var(--texte-3); font-size: 14.5px; line-height: 1.35; }
+.avancement-etape svg { flex: none; margin-top: 1px; }
+.avancement-etape.fait { color: var(--texte-2); }
+.avancement-etape.fait svg { color: var(--vert); }
+.avancement-etape.en-cours { color: var(--texte); font-weight: 600; }
+.avancement-etape.en-cours svg { color: var(--violet); }
+.avancement-maintenant {
+  margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--carte-2); border: 1px solid var(--bord);
+  display: grid; gap: 4px; font-size: 14px; color: var(--texte); overflow-wrap: anywhere;
+}
+.avancement-action { color: var(--texte-3); font-size: 13px; }
+.avancement-erreur {
+  margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--rouge-doux); color: var(--rouge);
+  display: flex; gap: 8px; align-items: flex-start; font-size: 14px; overflow-wrap: anywhere;
+}
+.avancement-erreur svg { flex: none; margin-top: 2px; }
+.avancement-pied { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.avancement-temps { color: var(--texte-3); font-size: 13px; margin-right: auto; }
+/* En file : la place du travail, en orange, au-dessus des étapes encore grises. */
+.avancement-file {
+  margin: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(245, 165, 36, 0.4); background: rgba(245, 165, 36, 0.1);
+  display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--texte); overflow-wrap: anywhere;
+}
+.avancement-file svg { flex: none; margin-top: 2px; color: var(--orange); }
+.avancement-file > span { display: grid; gap: 2px; }
+.avancement-file > span > span { color: var(--texte-2); font-size: 13.5px; }
+.avancement.en-file .avancement-etape { opacity: 0.7; }

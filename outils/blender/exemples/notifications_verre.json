@@ -1,0 +1,36 @@
+{
+  "cartes": [
+    {
+      "titre": "Qui fait rire le groupe ?",
+      "texte": "La réponse t'attend dans l'analyse du groupe Les copains.",
+      "heure": "il y a 21 min"
+    },
+    {
+      "titre": "Ça a changé depuis l'été",
+      "texte": "Ta conversation avec Hugo n'a plus le même rythme. Regarde la courbe.",
+      "heure": "il y a 9 min"
+    },
+    {
+      "titre": "Léa a répondu à ton quiz",
+      "texte": "Elle te connaît peut-être mieux que tu ne le penses. Viens voir.",
+      "heure": "il y a 2 min"
+    },
+    {
+      "titre": "Ton analyse est prête",
+      "texte": "Découvre enfin qui écrit en premier entre Sarah et toi.",
+      "heure": "maintenant"
+    }
+  ],
+  "icone": "",
+  "app": "Mon appli",
+  "accent": "#B04BFF",
+  "couleurs_fond": [
+    "#8E3BFF",
+    "#1FB6A6",
+    "#FF4FA3"
+  ],
+  "disposition": "liste",
+  "heure": "21:47",
+  "date": "mardi 14 octobre",
+  "duree": 5.5
+}

@@ -1,0 +1,12 @@
+{
+  "ecran": "",
+  "couleur_coque": "#2A2530",
+  "accent": "#B04BFF",
+  "accent2": "#2EE6C5",
+  "titre": "QUI TIENT À QUI ?",
+  "textes": ["tu dors ?", "on s'appelle ?", "t'es où ?", "tu me manques", "on se voit ?", "réponds…",
+             "mdr", "ok.", "c'est qui ?", "bonne nuit", "je t'aime", "t'es fâché ?", "j'arrive", "toi d'abord"],
+  "nombre": 300,
+  "durees": {"jaillissement": 1.5, "galaxie": 3.5, "titre": 3.0, "aspiration": 3.0},
+  "phases": []
+}

@@ -1,0 +1,8 @@
+# Vidéos et planches des références (contenu d'un autre créateur) : sur le disque seulement, jamais dans git
+reference/*/video.mp4
+reference/*/planches/
+# Copies et rendus intermédiaires de l'échantillon
+echantillon/hyperframes/assets/
+echantillon/hyperframes/renders/
+echantillon/controle/
+echantillon/hyperframes/.hyperframes/

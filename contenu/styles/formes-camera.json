@@ -1,0 +1,40 @@
+{
+  "description": "Formes possibles pour ta caméra (aperçu du Recorder et pastille au montage). Chaque forme est un border-radius CSS appliqué à un cadre carré : la même valeur sert dans le Recorder et dans les compositions HyperFrames. Une forme « anime » fait onduler le blob en passant d'une valeur à l'autre en boucle.",
+  "defaut": "cercle",
+  "formes": [
+    { "id": "carre", "nom": "Carré", "rayon": "0" },
+    { "id": "carre-arrondi", "nom": "Carré arrondi", "rayon": "22%" },
+    { "id": "cercle", "nom": "Cercle", "rayon": "50%" },
+    { "id": "blob-galet", "nom": "Galet", "rayon": "62% 38% 46% 54% / 48% 56% 44% 52%" },
+    { "id": "blob-goutte", "nom": "Goutte", "rayon": "50% 50% 46% 54% / 62% 60% 40% 38%" },
+    { "id": "blob-nuage", "nom": "Nuage", "rayon": "41% 59% 63% 37% / 37% 44% 56% 63%" },
+    { "id": "blob-feuille", "nom": "Feuille", "rayon": "70% 30% 70% 30% / 30% 70% 30% 70%" },
+    {
+      "id": "blob-vivant",
+      "nom": "Blob vivant",
+      "rayon": "62% 38% 46% 54% / 48% 56% 44% 52%",
+      "anime": {
+        "duree_s": 8,
+        "etapes": [
+          "62% 38% 46% 54% / 48% 56% 44% 52%",
+          "41% 59% 63% 37% / 37% 44% 56% 63%",
+          "50% 50% 38% 62% / 60% 40% 60% 40%",
+          "62% 38% 46% 54% / 48% 56% 44% 52%"
+        ]
+      }
+    }
+  ],
+  "contours": [
+    { "id": "aucun", "nom": "Aucun", "css": "none" },
+    { "id": "fin", "nom": "Fin blanc", "css": "0 0 0 3px rgba(255,255,255,0.9)" },
+    { "id": "accent", "nom": "Accent", "css": "0 0 0 4px var(--accent)" },
+    { "id": "halo", "nom": "Halo", "css": "0 0 0 3px var(--accent), 0 0 36px 6px var(--accent)" }
+  ],
+  "positions": [
+    { "id": "bas-droite", "nom": "Bas droite" },
+    { "id": "bas-gauche", "nom": "Bas gauche" },
+    { "id": "haut-droite", "nom": "Haut droite" },
+    { "id": "haut-gauche", "nom": "Haut gauche" },
+    { "id": "bas-centre", "nom": "Bas centre" }
+  ]
+}

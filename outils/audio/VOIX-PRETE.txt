@@ -1,0 +1,29 @@
+VOIX PRETE
+
+Commande (le réglage par défaut est le bon) :
+  python -X utf8 outils/audio/ameliorer_voix.py <prise.mp4 ou voix.wav> <voix-propre.wav>
+Options : --force 0.85 (défaut ; 1 = atténuation du bruit sans limite), --demucs (séparer la voix par htdemucs avant,
+seulement s'il y a musique ou TV derrière), --lufs -16 (défaut ; le mixage final remonte à -14), --sans-porte, --brut.
+Sortie : WAV 48 kHz mono 24 bits, voix seule, à utiliser à la place de la piste son de la prise avant le mixage
+(musique et bruitages ensuite). La sortie a exactement la durée de l'entrée : les coupes restent calées.
+
+Chaîne : ffmpeg (48 kHz mono) -> DeepFilterNet 3 sur GPU (bruit de fond et écho de la pièce) -> passe-haut 80 Hz,
+porte douce entre les phrases, creux -2,5 dB à 320 Hz, +3 dB à 4,2 kHz, +1,5 dB au-dessus de 10 kHz, dé-esseur,
+compresseur 3:1 doux, loudnorm -16 LUFS / -1 dBTP.
+Dépendance : pip install deepfilternet (le script contourne l'import torchaudio.backend cassé).
+
+Temps : environ 45 s de calcul pour 1 min de voix sur un GPU récent, plus le chargement de torch et du modèle (jusqu'à
+une minute sur un PC chargé). Lance un seul appel par vidéo (toute la prise d'un coup, découpage interne par blocs
+de 60 s).
+
+Ordre de grandeur mesuré sur une prise face caméra au téléphone dans une pièce normale :
+                         sonie        bruit dans les silences   écart parole / silences
+  original               -21,7 LUFS   -51 dBFS                  29 dB
+  ameliorer_voix         -16,8 LUFS   -73 dBFS                  56 dB
+  Bruit de fond baissé d'environ 22 dB, plus de présence et de clarté, aucun mot mangé à la transcription.
+
+Prise au téléphone dans une pièce qui résonne : passe d'abord outils/audio/dereverb_wpe.py, puis ameliorer_voix.py.
+
+Pour comparer à l'oreille avec Adobe Podcast « Enhance Speech » (compte Adobe gratuit, 1 h par jour) : dépose la
+prise d'origine sur podcast.adobe.com/enhance, curseur d'intensité vers 80 à 90 %, télécharge, et écoute les deux
+versions côte à côte.

@@ -1,0 +1,178 @@
+/* Les styles de Hermes s'arrêtent à la zone de l'atelier, qui a les siens (atelier/atelier.css). */
+@scope (body) to (.zone-atelier) {
+.contenu.planning { max-width: none; padding-top: 22px; }
+.planning-barre { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.planning-barre.secondaire { justify-content: space-between; }
+.planning-reglages { display: flex; gap: 10px; flex-wrap: wrap; }
+.navigation-dates { display: flex; align-items: center; gap: 6px; }
+.navigation-dates .bouton { height: 38px; }
+.plage { margin-left: 10px; font-size: 17px; font-weight: 600; white-space: nowrap; }
+.fuseau { position: relative; }
+
+.pastille-maintenant {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border: 1px solid rgba(242, 85, 95, 0.35);
+  border-radius: 999px; background: none; color: var(--texte); font-size: 14.5px; cursor: pointer;
+}
+.pastille-maintenant i { width: 7px; height: 7px; border-radius: 50%; background: var(--rouge); }
+.pastille-maintenant.hors { border-color: rgba(245, 165, 36, 0.5); color: var(--orange); background: var(--orange-doux); }
+
+.planning-corps { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+.colonne-gauche { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 14px; }
+.planning-vue { min-width: 0; }
+.planning-corps .ouvrir-panneau { display: none; }
+
+/* Comptes */
+.panneau-comptes { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.comptes-tete { display: flex; align-items: center; gap: 8px; }
+.comptes-tete b { font-size: 16px; font-weight: 600; margin-right: 2px; }
+.comptes-tete svg { color: var(--texte-2); }
+.filtres-reseaux { display: flex; flex-wrap: wrap; gap: 6px; }
+.comptes-liste { display: flex; flex-direction: column; gap: 10px; max-height: 56vh; overflow-y: auto; margin-right: -8px; padding-right: 8px; }
+.groupe-comptes { display: flex; flex-direction: column; gap: 2px; }
+.compte { display: grid; grid-template-columns: 20px 26px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 4px 6px 20px; }
+.compte.marque-ligne { padding-left: 4px; grid-template-columns: 20px 34px minmax(0, 1fr) auto; }
+.compte.eteint .compte-nom, .compte.eteint .compte-logo { opacity: 0.45; }
+.compte-logo { justify-self: center; }
+.compte-nom { display: flex; flex-direction: column; min-width: 0; }
+.compte-nom b { display: flex; align-items: center; gap: 7px; font-weight: 500; font-size: 15.5px; }
+.compte-nom small { color: var(--texte-3); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marque-ligne .compte-nom b { font-weight: 600; font-size: 16px; }
+.compte-chiffres { display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }
+.compte-chiffres b { font-weight: 500; font-size: 15px; }
+.compte-chiffres small { color: var(--texte-3); font-size: 13px; }
+.compte-chiffres small.ton-rouge { color: var(--rouge); font-weight: 600; }
+.connexion { width: 7px; height: 7px; border-radius: 50%; background: var(--texte-3); }
+.connexion.oui { background: var(--vert); }
+.avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #111; font-weight: 700; font-size: 15px; }
+.case {
+  display: inline-grid; place-items: center; width: 19px; height: 19px; padding: 0; border: 1.5px solid var(--texte-3);
+  border-radius: 5px; background: none; color: #fff; cursor: pointer;
+}
+.case-oui, .case-partiel { background: var(--violet); border-color: var(--violet); }
+
+.bloc-banque { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.bloc-banque.survole, .bascule button.survole { outline: 2px dashed var(--violet); outline-offset: 2px; }
+
+/* Cartes de post : miniature à gauche, réseaux et heure en haut, titre dessous. */
+.post {
+  display: grid; grid-template-columns: 27px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 7px; row-gap: 1px;
+  align-items: center; min-width: 0; padding: 4px 8px 4px 4px; flex: none;
+  border: 1px solid rgba(123, 97, 255, 0.35); border-radius: 9px; background: #15142a; font-size: 13.5px; line-height: 1.3; cursor: grab; overflow: hidden;
+}
+.post.compact { display: flex; padding: 3px 8px; }
+.post.compact .post-ligne { min-width: 0; }
+.post[draggable='false'] { cursor: default; }
+.post.statut-publie { border-color: rgba(63, 217, 135, 0.35); background: #10201a; }
+.post.statut-erreur { border-color: rgba(242, 85, 95, 0.5); background: #2a1316; }
+.post.statut-programme { border-color: rgba(91, 140, 255, 0.45); background: #121a2e; }
+.ton-bleu { color: var(--bleu); }
+/* La miniature de la vidéo, en 9:16 comme la vidéo. */
+.post-image { grid-row: 1 / span 3; width: 27px; height: 48px; border-radius: 5px; object-fit: cover; }
+.vide-image { display: inline-grid; place-items: center; background: var(--carte-2); color: var(--texte-3); }
+.post-ligne { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.post-reseaux { display: inline-flex; gap: 2px; flex: none; }
+.post-heure { flex: none; color: #b7a8ff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.post-marques { display: flex; gap: 4px; min-width: 0; overflow: hidden; }
+/* Carte étroite (vue Semaine, panneau Claude ouvert) : la marque en initiales, les logos plus petits, l'heure entière. */
+.post { container-type: inline-size; }
+.marque-court { display: none; }
+@container (max-width: 150px) {
+  .post-marques .marque-long { display: none; }
+  .post-marques .marque-court { display: inline; }
+  .post-ligne { gap: 3px; }
+  .post-reseaux svg { width: 11px; height: 11px; }
+}
+.post-marque { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 5px; border-radius: 5px; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); font-size: 11.5px; font-weight: 600; line-height: 17px; }
+.statut-publie .post-heure { color: var(--vert); }
+.post-titre { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--texte); }
+.post-etat { flex: none; margin-left: auto; }
+
+/* Grille horaire */
+.grille { height: calc(100vh - 230px); min-height: 460px; overflow: auto; position: relative; }
+.grille-interne { display: grid; min-width: min-content; }
+.grille-tete, .grille-pied { display: grid; position: sticky; z-index: 3; background: var(--carte); }
+.grille-tete { top: 0; border-bottom: 1px solid var(--bord); }
+.grille-pied { bottom: 0; border-top: 1px solid var(--bord); min-height: 28px; }
+.grille-pied > div { display: grid; place-items: center; }
+.fuseau-coin { white-space: pre-line; color: var(--texte-3); font-size: 12px; line-height: 1.25; text-align: center; padding: 12px 4px; }
+.tete-colonne { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px 8px; border-left: 1px solid var(--bord); }
+.tete-colonne:has(.aujourdhui) { box-shadow: inset 0 -2px 0 var(--violet); }
+.jour-tete { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.jour-nom { display: inline-flex; align-items: center; gap: 7px; color: var(--texte-2); font-size: 15px; }
+.jour-nom b { color: var(--texte); font-weight: 600; font-size: 17px; }
+.jour-nom em {
+  font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 6px; background: var(--violet); color: #fff;
+}
+.aujourdhui .jour-nom b { display: inline-grid; place-items: center; min-width: 30px; height: 30px; border-radius: 50%; background: var(--violet); color: #fff; }
+.jour-compteurs { display: inline-flex; align-items: center; gap: 8px; min-height: 18px; color: var(--texte-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.jour-compteurs span { display: inline-flex; align-items: center; gap: 3px; }
+.point-rouge { width: 7px; height: 7px; border-radius: 50%; background: var(--rouge); }
+.hors-vue { min-height: 17px; display: inline-flex; align-items: center; gap: 4px; color: var(--texte-3); font-size: 12.5px; }
+.heure { padding: 4px 8px 0 0; text-align: right; color: var(--texte-3); font-size: 13px; font-variant-numeric: tabular-nums; border-top: 1px solid var(--bord); }
+.case-heure {
+  position: relative; display: flex; flex-direction: column; gap: 4px; min-height: var(--hauteur); padding: 5px;
+  border-top: 1px solid var(--bord); border-left: 1px solid var(--bord); min-width: 0;
+}
+.case-heure.aujourdhui { background: rgba(123, 97, 255, 0.04); }
+.case-heure.survole, .mois-case.survole { background: var(--violet-doux); }
+.maintenant { position: absolute; left: 0; right: 0; height: 2px; background: var(--rouge); z-index: 2; pointer-events: none; }
+.maintenant::before { content: ''; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--rouge); }
+
+/* Mois */
+.mois { overflow: hidden; }
+.mois-tete { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--bord); }
+.mois-tete span { padding: 10px; color: var(--texte-2); font-size: 14px; text-align: center; text-transform: capitalize; }
+.mois-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.mois-case { display: flex; flex-direction: column; gap: 4px; min-height: 128px; min-width: 0; padding: 6px; border-left: 1px solid var(--bord); border-top: 1px solid var(--bord); }
+.mois-case:nth-child(7n + 1) { border-left: 0; }
+.mois-grille > .mois-case:nth-child(-n + 7) { border-top: 0; }
+.mois-case.hors-mois { opacity: 0.4; }
+.mois-case.weekend { background: rgba(255, 255, 255, 0.012); }
+.mois-jour { padding: 2px 0 4px; border: 0; background: none; cursor: pointer; }
+.mois-jour .jour-nom { font-size: 13px; }
+
+/* Liste et banque */
+.liste { display: flex; flex-direction: column; gap: 22px; }
+.liste-jour h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.liste-jour h3 em { font-style: normal; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--violet); color: #fff; }
+.liste-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.liste-posts .post { font-size: 14.5px; padding: 6px 10px 6px 6px; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; }
+.liste-posts .post-image { width: 40px; height: 71px; }
+.banque { display: flex; flex-direction: column; gap: 14px; }
+.banque-aide { display: flex; align-items: center; gap: 8px; color: var(--texte-2); }
+
+@media (max-width: 1100px) {
+  .planning-corps { grid-template-columns: 1fr; }
+  .planning-corps .ouvrir-panneau { display: inline-flex; justify-self: start; }
+  .ouvrir-panneau[aria-expanded='true'] .chevron { transform: rotate(180deg); }
+  .colonne-gauche { position: static; display: none; }
+  .colonne-gauche.ouverte { display: flex; }
+  .comptes-liste { max-height: 320px; }
+}
+@media (max-width: 900px) {
+  .entete { flex-wrap: wrap; }
+  .entete-droite { flex-wrap: wrap; width: 100%; }
+  .planning-barre .bascule { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .navigation-dates { flex-wrap: wrap; }
+  .plage { margin-left: 4px; }
+  .grille { height: 70vh; }
+  .mois-case { min-height: 84px; padding: 4px; }
+  .mois-case .post { display: none; }
+  .liste-posts { grid-template-columns: 1fr; }
+}
+
+}
+
+/* Clic sur une carte du Planning : ses réseaux, et le lien vers chaque vidéo sortie. */
+.post[role='button'] { cursor: pointer; }
+.post[role='button']:focus-visible { outline: 2px solid var(--violet); outline-offset: 1px; }
+.fenetre-reseaux { width: min(460px, calc(100vw - 32px)); }
+.fenetre-reseaux h2 { font-size: 17px; line-height: 1.3; }
+.liste-reseaux-post { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.reseau-post { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid var(--bord); border-radius: 12px; background: var(--carte-2); color: var(--texte); text-decoration: none; }
+a.reseau-post:hover { border-color: var(--bord-fort); background: rgba(255, 255, 255, 0.04); }
+.reseau-post-texte { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.reseau-post-texte small { color: var(--texte-3); font-size: 13px; overflow-wrap: anywhere; }
+.reseau-post-ouvrir { display: inline-flex; align-items: center; gap: 5px; flex: none; color: var(--violet); font-size: 13.5px; font-weight: 500; }
+.reseau-post.statut-erreur small { color: var(--rouge); }
